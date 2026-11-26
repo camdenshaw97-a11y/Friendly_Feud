@@ -33,9 +33,10 @@ host and runs the board from their phone.
 
 ## Host tools
 
-- **Question packs** (in the lobby): General, Sports, Cars, Holidays, Food &
-  Drink, Movies/TV/Music, History, Animals, Kids, and an adults-only Late Night
-  pack. Switch on any mix.
+- **Question packs** (in the lobby): General, Sports, Cars, Thanksgiving &
+  Family, Holidays, Food & Drink, Movies/TV/Music, History, Animals, Kids, Work
+  & School, Travel & Vacation, and an adults-only Late Night pack. Switch on any
+  mix.
 - **No repeats**: a question does not come back until every other question in
   the packs you have on has been used, within a game and across games. The TV
   remembers what it has shown, even after starting a new room.

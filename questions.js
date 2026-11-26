@@ -539,6 +539,269 @@ const LATE2 = [
   ['Name a drink that gets people in trouble.', ['Tequila', 37], ['Whiskey', 16], ['Vodka', 14], ['Long Island iced tea', 10], ['Jägermeister', 8], ['Wine', 6], ['Rum', 5], ['Moonshine', 4]]
 ];
 
+// ---- 1.10 (Thanksgiving 2026): a second helping for every pack, plus three new packs.
+const GENERAL2 = [
+  ['Name something people lose all the time.', ['Keys', 34], ['Phone', 22], ['Wallet', 13], ['Sunglasses', 10], ['TV remote', 9], ['Socks', 6], ['Chargers', 4], ['Their temper', 2]],
+  ['Name something you\'d find in a grandparent\'s house.', ['Old photos', 26], ['Hard candy', 20], ['A recliner', 15], ['Knickknacks', 12], ['A chiming clock', 9], ['Plastic on the couch', 8], ['A landline', 6], ['Quilts', 4]],
+  ['Name something people do when they\'re home alone.', ['Watch TV', 27], ['Sing / Dance', 21], ['Walk around in underwear', 17], ['Nap', 12], ['Eat junk food', 10], ['Talk to themselves', 7], ['Clean', 4], ['Snoop', 2]],
+  ['Name a reason people wake up in the middle of the night.', ['Bathroom', 38], ['A noise', 19], ['A bad dream', 15], ['Thirsty', 9], ['Too hot or cold', 8], ['The kids', 6], ['The pet', 5]],
+  ['Name something that\'s embarrassing to trip over.', ['Your own feet', 32], ['The curb', 21], ['A stair', 18], ['Nothing at all', 12], ['A cord', 8], ['The dog', 5], ['A rug', 4]],
+  ['Name something people pretend to understand.', ['Taxes', 24], ['Wine', 18], ['Politics', 15], ['The stock market', 14], ['Art', 10], ['Football rules', 8], ['Crypto', 7], ['Their car', 4]],
+  ['Name something you do when you walk into a room and forget why.', ['Just stand there', 31], ['Walk back out', 25], ['Retrace your steps', 18], ['Look around', 11], ['Grab something else', 8], ['Open the fridge', 5], ['Laugh', 2]],
+  ['Name something people say when they answer the phone.', ['Hello', 52], ['Hey', 17], ['What\'s up', 11], ['Yeah?', 7], ['Who\'s this?', 6], ['Their name', 4], ['Talk to me', 3]],
+  ['Name something that\'s always at the bottom of a purse or backpack.', ['Crumbs', 24], ['Loose change', 21], ['Old receipts', 18], ['Pens', 12], ['Gum / Mints', 10], ['Lip balm', 7], ['Hair ties', 5], ['A mystery wrapper', 3]],
+  ['Name something people do in an elevator.', ['Stare at the numbers', 33], ['Look at their phone', 27], ['Stand silently', 14], ['Make small talk', 10], ['Press the button again', 8], ['Check the mirror', 5], ['Hum', 3]],
+  ['Name something people do to stay awake.', ['Drink coffee', 41], ['Energy drink', 16], ['Splash cold water', 12], ['Blast music', 10], ['Open a window', 8], ['Slap their face', 6], ['Chew gum', 4], ['Walk around', 3]],
+  ['Name something people collect.', ['Stamps', 20], ['Coins', 19], ['Sneakers', 14], ['Trading cards', 14], ['Records', 10], ['Magnets', 8], ['Mugs', 8], ['Toys / Figures', 7]],
+  ['Name a place where you always end up waiting.', ['The doctor\'s office', 31], ['The DMV', 26], ['The airport', 14], ['A restaurant', 10], ['The drive-thru', 8], ['The pharmacy', 6], ['Theme park lines', 5]],
+  ['Name something you\'d be surprised to find in your bed.', ['A spider / bug', 30], ['A snake', 18], ['A stranger', 16], ['Crumbs', 12], ['Money', 9], ['The dog', 8], ['The remote', 4], ['A sock', 3]],
+  ['Name something people do when they think they\'re being followed.', ['Walk faster', 33], ['Look back', 22], ['Call someone', 16], ['Cross the street', 12], ['Duck into a store', 9], ['Grab their keys', 5], ['Run', 3]],
+  ['Name something a neighbor does that drives you crazy.', ['Loud music', 27], ['Mows at dawn', 18], ['Barking dog', 17], ['Parks in your spot', 14], ['Never returns things', 9], ['Fireworks', 7], ['Snoops', 5], ['Leaves trash cans out', 3]]
+];
+
+const SPORTS3 = [
+  ['Name something a fan does when their team is losing.', ['Yell at the TV', 31], ['Leave early', 21], ['Blame the ref', 17], ['Drink more', 12], ['Turn it off', 9], ['Blame the coach', 6], ['Switch seats for luck', 4]],
+  ['Name a reason an athlete might retire.', ['Injury', 38], ['Age', 27], ['Family', 11], ['Made enough money', 9], ['Lost the passion', 7], ['Got cut', 5], ['A scandal', 3]],
+  ['Name something you\'d find in a golfer\'s bag.', ['Clubs', 30], ['Balls', 26], ['Tees', 18], ['A glove', 11], ['A towel', 6], ['Snacks / Drinks', 5], ['Scorecard', 4]],
+  ['Name a sport where you need good balance.', ['Gymnastics', 29], ['Surfing', 21], ['Skateboarding', 14], ['Ice skating', 13], ['Snowboarding', 10], ['Skiing', 7], ['Yoga', 4], ['Paddleboarding', 2]],
+  ['Name something people do during the seventh-inning stretch.', ['Sing', 41], ['Stand up and stretch', 24], ['Get a beer', 14], ['Use the bathroom', 11], ['Get food', 7], ['Leave', 3]],
+  ['Name a famous quarterback.', ['Tom Brady', 38], ['Patrick Mahomes', 21], ['Peyton Manning', 13], ['Joe Montana', 9], ['Aaron Rodgers', 7], ['Brett Favre', 5], ['Drew Brees', 4], ['Dan Marino', 3]],
+  ['Name a sport your grandma could beat you at.', ['Bowling', 28], ['Golf', 22], ['Shuffleboard / Bocce', 16], ['Pickleball', 13], ['Darts', 8], ['Croquet', 7], ['Cornhole', 4], ['Pool', 2]],
+  ['Name a reason a kid quits a sport.', ['Not fun anymore', 27], ['Never gets to play', 22], ['Too much practice', 15], ['Mean coach', 13], ['Got hurt', 10], ['Friends quit', 8], ['Found another sport', 5]],
+  ['Name something you see at the Olympics opening ceremony.', ['Flags', 30], ['The torch', 28], ['Athletes marching', 17], ['Fireworks', 11], ['Dancers', 7], ['Singers', 4], ['Drones', 3]],
+  ['Name something a boxer does before a fight.', ['Trash talk', 26], ['Weigh in', 21], ['Stare down the opponent', 16], ['Shadow box', 13], ['Pray', 9], ['Tape their hands', 8], ['Jump rope', 5], ['Listen to music', 2]],
+  ['Name a game people play at a backyard party.', ['Cornhole', 31], ['Volleyball', 18], ['Badminton', 14], ['Horseshoes', 11], ['Catch / Football', 10], ['Wiffle ball', 8], ['Spikeball', 5], ['Croquet', 3]],
+  ['Name something a player would hate to forget on game day.', ['Cleats / Shoes', 31], ['Uniform / Jersey', 24], ['Water bottle', 14], ['Mouthguard', 10], ['Glove / Stick / Racket', 9], ['Pads', 7], ['Lucky socks', 3], ['A snack', 2]]
+];
+
+const CARS3 = [
+  ['Name something people sing along to in the car.', ['The radio', 30], ['Their playlist', 22], ['Oldies / Throwbacks', 16], ['Country', 10], ['Disney songs', 9], ['Rap', 8], ['Show tunes', 5]],
+  ['Name a reason your car insurance goes up.', ['An accident', 37], ['Speeding ticket', 28], ['A teen driver', 14], ['New car', 8], ['A DUI', 7], ['Moved to the city', 4], ['Filed a claim', 2]],
+  ['Name something a passenger does that annoys the driver.', ['Backseat driving', 29], ['Changes the music', 20], ['Feet on the dash', 14], ['Falls asleep', 11], ['Eats messy food', 9], ['Slams the door', 7], ['Gasps at everything', 6], ['Messes with the AC', 4]],
+  ['Name something people name their car.', ['Betsy', 29], ['Baby', 16], ['The Beast', 15], ['Old Faithful', 11], ['Bessie', 9], ['Lightning', 8], ['The Tank', 7], ['Herbie', 5]],
+  ['Name something you\'d do if you got a flat tire.', ['Call for help / AAA', 34], ['Change it', 28], ['Call a family member', 15], ['Panic', 9], ['Swear', 7], ['Use fix-a-flat', 4], ['Walk', 3]],
+  ['Name a first car people drove in high school.', ['Honda Civic', 25], ['Toyota Corolla / Camry', 19], ['An old truck', 15], ['Ford Mustang / Focus', 12], ['Mom\'s minivan', 11], ['Jeep', 8], ['VW Beetle', 6], ['Grandma\'s Buick', 4]],
+  ['Name something people keep in the center console.', ['Napkins', 22], ['Loose change', 20], ['Phone charger', 17], ['Gum / Mints', 13], ['Sunglasses', 10], ['Hand sanitizer', 8], ['Pens', 6], ['Chapstick', 4]],
+  ['Name a place you\'d hate to break down.', ['The freeway', 30], ['The desert', 22], ['A bad neighborhood', 14], ['A bridge or tunnel', 12], ['The middle of nowhere', 11], ['An intersection', 7], ['The mountains', 4]],
+  ['Name something that\'s scary for a new driver.', ['Merging on the freeway', 29], ['Parallel parking', 25], ['Left turns', 13], ['Driving at night', 11], ['Rain / Snow', 9], ['Roundabouts', 6], ['Big trucks', 4], ['Cops', 3]],
+  ['Name something dads say on a road trip.', ['"We\'re making good time"', 27], ['"Don\'t make me turn around"', 24], ['"Should\'ve gone before we left"', 17], ['"I\'m not stopping again"', 11], ['"I know a shortcut"', 9], ['"Don\'t touch the AC"', 7], ['"We\'re not lost"', 5]]
+];
+
+const HOLIDAYS3 = [
+  ['Name something people do on Black Friday.', ['Shop', 36], ['Sleep in', 18], ['Eat leftovers', 16], ['Wait in line', 10], ['Shop online', 9], ['Put up the tree', 7], ['Fight over a TV', 4]],
+  ['Name something people do the day after Christmas.', ['Return gifts', 29], ['Shop the sales', 19], ['Eat leftovers', 17], ['Sleep in', 13], ['Play with new stuff', 10], ['Clean up', 7], ['Travel home', 5]],
+  ['Name a reason someone is late to a holiday dinner.', ['Traffic', 30], ['Still cooking their dish', 18], ['The kids', 14], ['Stopped at the store', 13], ['Another family\'s dinner', 10], ['Overslept', 8], ['Got lost', 4], ['Work', 3]],
+  ['Name something families fight about during the holidays.', ['Politics', 28], ['Whose house to go to', 19], ['Money / Gifts', 15], ['The cooking', 11], ['The TV remote', 9], ['Old grudges', 8], ['Board games', 6], ['Who\'s driving', 4]],
+  ['Name something on a kid\'s Christmas list.', ['Video games', 27], ['A phone', 17], ['A bike', 13], ['LEGO', 12], ['A puppy', 11], ['Dolls / Action figures', 9], ['Money', 6], ['Sneakers', 5]],
+  ['Name something you\'d find at a white elephant gift exchange.', ['A candle', 22], ['A mug', 19], ['Booze', 16], ['A gag gift', 14], ['A gift card', 11], ['A blanket', 8], ['Socks', 6], ['Lottery tickets', 4]],
+  ['Name something people give up for Lent.', ['Chocolate / Sweets', 31], ['Alcohol', 18], ['Soda', 13], ['Social media', 12], ['Fast food', 9], ['Meat', 8], ['Swearing', 5], ['Coffee', 4]],
+  ['Name a holiday smell.', ['A Christmas tree / Pine', 27], ['Turkey', 20], ['Cinnamon', 16], ['Pumpkin pie', 13], ['Cookies baking', 11], ['Peppermint', 6], ['A fireplace', 5], ['Ham', 2]],
+  ['Name something on an ugly Christmas sweater.', ['Reindeer', 26], ['Lights', 18], ['Santa', 16], ['Snowmen', 12], ['Tinsel / Pom-poms', 10], ['A Christmas tree', 9], ['Bells', 6], ['A cat', 3]],
+  ['Name a reason kids love summer break.', ['No school', 38], ['Sleeping in', 19], ['The pool / beach', 15], ['No homework', 10], ['Vacation', 8], ['Staying up late', 6], ['Camp', 4]],
+  ['Name something people do on Super Bowl Sunday besides watch the game.', ['Eat', 32], ['Watch the commercials', 25], ['Drink', 15], ['Watch the halftime show', 12], ['Bet / Squares', 9], ['Nap', 4], ['Talk through it', 3]],
+  ['Name something parents do on Halloween night once the kids are asleep.', ['Steal their candy', 44], ['Watch a scary movie', 21], ['Go to a party', 14], ['Have a drink', 9], ['Blow out the pumpkins', 7], ['Go to bed', 5]],
+  ['Name something people do with leftover Halloween candy.', ['Eat it all', 35], ['Take it to work', 23], ['Freeze it', 12], ['Hide it from the kids', 11], ['Bake with it', 8], ['Donate it', 7], ['Throw it out', 4]]
+];
+
+const FOOD3 = [
+  ['Name something people order at a steakhouse.', ['Steak / Ribeye', 35], ['Baked potato', 18], ['Filet mignon', 12], ['Salad', 10], ['Wine', 9], ['Lobster / Surf and turf', 8], ['Mac and cheese', 5], ['Creamed spinach', 3]],
+  ['Name a food that\'s hard to eat on a date.', ['Ribs', 25], ['Spaghetti', 22], ['Wings', 17], ['Corn on the cob', 11], ['Tacos', 9], ['A big burger', 8], ['Crab legs', 5], ['Soup', 3]],
+  ['Name something people put on toast.', ['Butter', 34], ['Jam / Jelly', 22], ['Avocado', 16], ['Peanut butter', 12], ['Eggs', 7], ['Cinnamon sugar', 4], ['Honey', 3], ['Nutella', 2]],
+  ['Name a food people microwave.', ['Popcorn', 29], ['Leftovers', 24], ['Frozen dinners', 14], ['Pizza', 10], ['Hot Pockets', 8], ['Ramen / Cup noodles', 7], ['Bacon', 5], ['A potato', 3]],
+  ['Name something people eat straight out of the container.', ['Ice cream', 36], ['Peanut butter', 17], ['Chips', 13], ['Pickles', 9], ['Cookie dough', 8], ['Leftover takeout', 7], ['Frosting', 6], ['Yogurt', 4]],
+  ['Name a food you\'d find at a potluck.', ['Potato salad', 22], ['Casserole', 20], ['Deviled eggs', 13], ['Chips and dip', 12], ['Pasta salad', 11], ['Meatballs', 9], ['Brownies', 8], ['Fried chicken', 5]],
+  ['Name something that comes with a kids\' meal.', ['A toy', 37], ['Fries', 24], ['A drink / Juice box', 14], ['Chicken nuggets', 11], ['Apple slices', 8], ['A burger', 4], ['Crayons', 2]],
+  ['Name a flavor of chips.', ['BBQ', 29], ['Sour cream and onion', 22], ['Salt and vinegar', 13], ['Nacho cheese', 12], ['Plain / Original', 9], ['Cool ranch', 8], ['Flamin\' hot', 5], ['Jalapeño', 2]],
+  ['Name a kind of soup.', ['Chicken noodle', 34], ['Tomato', 22], ['Clam chowder', 11], ['Broccoli cheddar', 9], ['French onion', 8], ['Minestrone', 7], ['Vegetable', 5], ['Potato', 4]],
+  ['Name something people put in a cooler.', ['Beer', 34], ['Ice', 24], ['Soda', 15], ['Water', 11], ['Sandwiches', 7], ['Fruit', 4], ['Hot dogs / Meat', 3], ['Juice boxes', 2]],
+  ['Name something that makes a meal feel fancy.', ['Candles', 24], ['Cloth napkins', 19], ['Wine', 18], ['Tiny portions', 12], ['Too many forks', 10], ['A tablecloth', 8], ['Parsley on top', 5], ['A French name', 4]],
+  ['Name a breakfast cereal.', ['Cheerios', 24], ['Frosted Flakes', 19], ['Lucky Charms', 16], ['Froot Loops', 11], ['Cinnamon Toast Crunch', 11], ['Cap\'n Crunch', 8], ['Raisin Bran', 6], ['Corn Flakes', 5]]
+];
+
+const SCREEN3 = [
+  ['Name a TV family everyone knows.', ['The Simpsons', 30], ['The Kardashians', 14], ['The Brady Bunch', 13], ['The Dunphys (Modern Family)', 11], ['The Addams Family', 10], ['The Tanners (Full House)', 9], ['The Griffins', 7], ['The Flintstones', 6]],
+  ['Name a show people rewatch over and over.', ['The Office', 31], ['Friends', 26], ['Seinfeld', 11], ['Parks and Recreation', 9], ['Grey\'s Anatomy', 7], ['Breaking Bad', 6], ['New Girl', 5], ['The Sopranos', 5]],
+  ['Name a movie line everybody quotes.', ['"I\'ll be back"', 24], ['"May the Force be with you"', 21], ['"Here\'s Johnny!"', 12], ['"You can\'t handle the truth!"', 12], ['"I\'m the king of the world!"', 10], ['"Houston, we have a problem"', 8], ['"There\'s no place like home"', 8], ['"Show me the money!"', 5]],
+  ['Name a karaoke song.', ['Don\'t Stop Believin\'', 31], ['Sweet Caroline', 19], ['Bohemian Rhapsody', 15], ['I Will Survive', 10], ['Livin\' on a Prayer', 9], ['Friends in Low Places', 7], ['Dancing Queen', 5], ['Baby Got Back', 4]],
+  ['Name a famous TV dad.', ['Homer Simpson', 29], ['Phil Dunphy', 14], ['Danny Tanner', 13], ['Al Bundy', 9], ['Tim Taylor', 9], ['Uncle Phil', 9], ['Mike Brady', 9], ['Peter Griffin', 8]],
+  ['Name something a movie hero does that would never work in real life.', ['Outrun an explosion', 28], ['Jump between buildings', 19], ['Dodge bullets', 16], ['Hack a computer in seconds', 13], ['Walk away from a crash', 10], ['Disarm a bomb', 8], ['Beat up ten guys', 6]],
+  ['Name something you\'d see in a Western.', ['Horses', 28], ['Cowboy hats', 19], ['A saloon', 16], ['A shootout', 15], ['A sheriff', 9], ['Tumbleweeds', 7], ['Cactus', 4], ['A train robbery', 2]],
+  ['Name a famous movie robot.', ['R2-D2', 28], ['The Terminator', 22], ['WALL-E', 15], ['C-3PO', 13], ['Optimus Prime', 9], ['HAL 9000', 6], ['Baymax', 4], ['The Iron Giant', 3]],
+  ['Name a boy band or girl group.', ['*NSYNC', 24], ['Backstreet Boys', 23], ['One Direction', 16], ['Spice Girls', 13], ['BTS', 9], ['Destiny\'s Child', 7], ['Jonas Brothers', 5], ['New Kids on the Block', 3]],
+  ['Name a movie set in space.', ['Star Wars', 39], ['Interstellar', 14], ['Alien', 11], ['Apollo 13', 10], ['Guardians of the Galaxy', 9], ['Star Trek', 8], ['Gravity', 5], ['The Martian', 4]],
+  ['Name something people do when their favorite show gets canceled.', ['Complain online', 31], ['Start a new show', 25], ['Rewatch it', 16], ['Sign a petition', 11], ['Cry', 8], ['Cancel the subscription', 6], ['Read fan theories', 3]],
+  ['Name a place where a sitcom is set.', ['An apartment', 26], ['A bar', 19], ['An office', 18], ['A family home', 16], ['A coffee shop', 9], ['A school', 6], ['A hospital', 4], ['A police station', 2]]
+];
+
+const HISTORY3 = [
+  ['Name something that makes you think of the 1970s.', ['Disco', 34], ['Bell-bottoms', 21], ['Hippies', 12], ['Afros', 9], ['Vietnam', 8], ['Watergate', 7], ['Star Wars', 5], ['Lava lamps', 4]],
+  ['Name something that makes you think of the 1990s.', ['Grunge / Nirvana', 18], ['Friends / Seinfeld', 16], ['Boy bands', 15], ['Dial-up internet', 14], ['Beanie Babies', 11], ['Game Boy / Tamagotchi', 10], ['The Fresh Prince', 9], ['Blockbuster', 7]],
+  ['Name something a pioneer packed in a covered wagon.', ['Food / Flour', 29], ['Guns', 17], ['Blankets', 14], ['Tools', 13], ['Water barrels', 11], ['Pots and pans', 8], ['Clothes', 5], ['The family Bible', 3]],
+  ['Name a Founding Father.', ['George Washington', 36], ['Benjamin Franklin', 22], ['Thomas Jefferson', 18], ['Alexander Hamilton', 9], ['John Adams', 8], ['James Madison', 4], ['John Hancock', 3]],
+  ['Name something a Civil War soldier carried.', ['A musket / rifle', 33], ['A bayonet / sword', 18], ['A canteen', 14], ['A flag', 10], ['Letters from home', 9], ['A blanket', 7], ['Hardtack / rations', 6], ['A drum', 3]],
+  ['Name something Abraham Lincoln is known for.', ['Freeing the slaves', 31], ['The top hat', 20], ['The Gettysburg Address', 15], ['The beard', 11], ['Being honest', 9], ['Being tall', 6], ['Being on the penny', 5], ['Ford\'s Theatre', 3]],
+  ['Name something people believed long ago that turned out to be wrong.', ['The Earth is flat', 39], ['The Sun circles the Earth', 21], ['Bloodletting cures you', 11], ['Witches cause bad luck', 9], ['Tomatoes are poisonous', 7], ['Lead can turn to gold', 7], ['Smoking is healthy', 6]],
+  ['Name a famous empire.', ['Roman', 39], ['British', 18], ['Mongol', 12], ['Ottoman', 9], ['Persian', 7], ['Aztec', 6], ['Egyptian', 5], ['Byzantine', 4]],
+  ['Name something everybody knows about the Titanic.', ['It sank', 30], ['The iceberg', 28], ['Jack and Rose', 15], ['Not enough lifeboats', 12], ['The band played on', 6], ['"Unsinkable"', 6], ['The door', 3]],
+  ['Name something kids used at school 50 years ago.', ['A chalkboard', 30], ['Pencil and paper', 18], ['Encyclopedias', 13], ['A typewriter', 12], ['A lunch pail', 9], ['A slide rule', 7], ['A film projector', 6], ['The card catalog', 5]],
+  ['Name a job in a medieval village.', ['Blacksmith', 31], ['Farmer', 22], ['Baker', 13], ['Knight', 10], ['Priest', 8], ['Miller', 7], ['Jester', 5], ['Executioner', 4]],
+  ['Name something people remember about the moon landing.', ['Neil Armstrong', 30], ['"One small step"', 23], ['The flag', 18], ['Apollo 11', 11], ['Buzz Aldrin', 8], ['The footprints', 5], ['Moon rocks', 3], ['Watching it on TV', 2]]
+];
+
+const ANIMALS3 = [
+  ['Name something a dog does when you come home.', ['Wags its tail', 34], ['Jumps on you', 26], ['Barks', 15], ['Licks you', 11], ['Brings a toy', 6], ['Runs in circles', 5], ['Pees', 3]],
+  ['Name an animal you\'d find in a backyard.', ['Squirrel', 30], ['Birds', 24], ['Rabbit', 13], ['Raccoon', 9], ['Lizard', 7], ['Possum', 6], ['Deer', 6], ['Skunk', 5]],
+  ['Name an animal that\'s smarter than it looks.', ['Pig', 23], ['Octopus', 19], ['Crow', 16], ['Rat', 12], ['Dolphin', 10], ['Raccoon', 9], ['Parrot', 7], ['Goat', 4]],
+  ['Name something a cat knocks off a table.', ['A glass / cup', 37], ['A pen', 14], ['A plant / vase', 14], ['Your phone', 12], ['Keys', 9], ['The remote', 7], ['Jewelry', 4], ['A candle', 3]],
+  ['Name an animal with a funny name.', ['Platypus', 22], ['Blobfish', 16], ['Aardvark', 15], ['Wombat', 12], ['Booby', 11], ['Narwhal', 9], ['Kookaburra', 8], ['Dik-dik', 7]],
+  ['Name a famous cartoon cat.', ['Garfield', 32], ['Tom', 24], ['Sylvester', 14], ['Felix', 9], ['The Cat in the Hat', 8], ['Hello Kitty', 6], ['Puss in Boots', 5], ['The Cheshire Cat', 2]],
+  ['Name an animal that lays eggs.', ['Chicken', 40], ['Turtle', 13], ['Snake', 11], ['Duck', 10], ['Fish', 9], ['Platypus', 7], ['Alligator', 6], ['Frog', 4]],
+  ['Name something people dress their pets in.', ['A sweater', 33], ['A Halloween costume', 22], ['A bandana', 15], ['A raincoat', 9], ['Booties', 8], ['A bow tie', 6], ['Pajamas', 4], ['A hat', 3]],
+  ['Name an animal you\'d see in a nature documentary.', ['Lion', 26], ['Penguin', 19], ['Shark', 13], ['Elephant', 11], ['Polar bear', 10], ['Wildebeest', 8], ['Whale', 8], ['Cheetah', 5]],
+  ['Name a reason to take a pet to the vet.', ['Shots', 31], ['It\'s sick', 24], ['It ate something', 16], ['Limping / Injury', 11], ['Checkup', 8], ['Fleas / Ticks', 5], ['Teeth', 3], ['Nail trim', 2]],
+  ['Name an animal that would be terrible at hide-and-seek.', ['Elephant', 29], ['Giraffe', 27], ['Peacock', 12], ['Flamingo', 10], ['Skunk', 8], ['Rooster', 6], ['Hippo', 5], ['Zebra', 3]],
+  ['Name something people call their pet besides its name.', ['Baby', 26], ['Buddy', 21], ['Good boy / Good girl', 18], ['Sweetie', 10], ['Fluffy', 8], ['Stinky', 7], ['Bubba', 6], ['Monster', 4]]
+];
+
+const KIDS3 = [
+  ['Name something you build with.', ['LEGO', 37], ['Blocks', 21], ['Sand', 13], ['Pillows and blankets', 10], ['Sticks', 7], ['Cardboard boxes', 6], ['Snow', 4], ['Play-Doh', 2]],
+  ['Name something you do on a snow day.', ['Build a snowman', 30], ['Go sledding', 26], ['Snowball fight', 17], ['Drink hot chocolate', 12], ['Stay in pajamas', 7], ['Watch movies', 5], ['Make snow angels', 3]],
+  ['Name something that\'s round.', ['A ball', 38], ['The sun', 13], ['A pizza', 12], ['A wheel', 11], ['The moon', 9], ['A cookie', 7], ['A clock', 6], ['An orange', 4]],
+  ['Name something grown-ups always say no to.', ['Candy before dinner', 26], ['Staying up late', 23], ['A puppy', 15], ['More screen time', 14], ['Dessert first', 8], ['A school-night sleepover', 7], ['Soda', 4], ['Skipping the bath', 3]],
+  ['Name something you need to make a sandwich.', ['Bread', 39], ['Peanut butter', 17], ['Jelly', 12], ['Cheese', 11], ['Ham / Turkey', 10], ['A knife', 5], ['Lettuce', 3], ['Mayo', 3]],
+  ['Name a character from a cartoon movie.', ['Elsa', 22], ['Mickey Mouse', 21], ['Woody', 14], ['Moana', 11], ['Buzz Lightyear', 10], ['Simba', 9], ['Nemo', 7], ['Stitch', 6]],
+  ['Name something that\'s green.', ['Grass', 32], ['Frogs', 16], ['Trees / Leaves', 15], ['Broccoli', 11], ['A green light', 8], ['Slime', 7], ['Money', 6], ['The Grinch', 5]],
+  ['Name something you\'d pack for sleepaway camp.', ['Sleeping bag', 27], ['Flashlight', 20], ['Bug spray', 13], ['Clothes', 12], ['Toothbrush', 9], ['Sunscreen', 8], ['A stuffed animal', 7], ['Snacks', 4]],
+  ['Name something you do at the dentist.', ['Open wide', 33], ['Get your teeth cleaned', 25], ['Rinse and spit', 14], ['Get X-rays', 9], ['Pick a prize', 8], ['Get a new toothbrush', 6], ['Cry', 5]],
+  ['Name something that\'s fun to jump on or in.', ['A trampoline', 31], ['Puddles', 24], ['A pool', 17], ['A pile of leaves', 12], ['The bed', 9], ['A bounce house', 5], ['Snow', 2]],
+  ['Name a pet you\'d love to have.', ['Dog', 36], ['Cat', 22], ['Bunny', 10], ['Hamster', 9], ['Horse / Pony', 8], ['Fish', 6], ['Lizard', 5], ['Monkey', 4]],
+  ['Name something that\'s loud.', ['Fireworks', 26], ['Thunder', 22], ['A fire truck', 15], ['A drum', 11], ['A baby crying', 9], ['A lion\'s roar', 7], ['A vacuum', 6], ['A leaf blower', 4]]
+];
+
+const LATE3 = [
+  ['Name something that happens on a guys\' or girls\' trip that stays on the trip.', ['Flirting with a stranger', 24], ['Drinking too much', 22], ['The strip club', 15], ['Gambling losses', 13], ['Skinny-dipping', 9], ['A kiss', 8], ['A tattoo', 6], ['Dancing on a table', 3]],
+  ['Name something that\'s a total mood killer.', ['The phone ringing', 22], ['The kids walking in', 21], ['Bad breath', 17], ['Talking about the ex', 12], ['The dog watching', 9], ['A leg cramp', 8], ['Mom calling', 7], ['Passing gas', 4]],
+  ['Name something people do in the back row of a movie theater.', ['Make out', 46], ['Sleep', 15], ['Sneak in drinks', 13], ['Text', 11], ['Talk', 8], ['Eat loud snacks', 5], ['Put their feet up', 2]],
+  ['Name an excuse people give when they get caught staring.', ['"I zoned out"', 28], ['"I like your shirt"', 22], ['"I thought I knew you"', 19], ['"There\'s something on your face"', 13], ['"I was looking past you"', 10], ['"I wasn\'t staring"', 8]],
+  ['Name something a couple does more of after ten years of marriage.', ['Sleep', 27], ['Argue', 19], ['Watch TV', 18], ['Talk about the kids', 12], ['Go to bed early', 9], ['Finish each other\'s sentences', 7], ['Pass gas in front of each other', 5], ['Eat at home', 3]],
+  ['Name something people do at the office party that they regret on Monday.', ['Drink too much', 31], ['Hit on a coworker', 22], ['Dance', 15], ['Tell off the boss', 13], ['Overshare', 9], ['Sing karaoke', 6], ['Use the photocopier', 4]],
+  ['Name something people bring out to spice up date night.', ['Wine', 31], ['Candles', 17], ['Lingerie', 16], ['Chocolate', 12], ['Massage oil', 9], ['A playlist', 7], ['Flowers', 5], ['A babysitter', 3]],
+  ['Name a pet name people call their partner.', ['Babe / Baby', 43], ['Honey', 19], ['Sweetie', 12], ['Boo', 8], ['Love', 7], ['Daddy / Mama', 5], ['Sugar', 3], ['Pookie', 3]],
+  ['Name something people do when they sneak in late.', ['Take off their shoes', 28], ['Tiptoe', 25], ['Leave the lights off', 17], ['Shush themselves', 9], ['Raid the fridge', 8], ['Trip over something', 7], ['Sleep on the couch', 6]],
+  ['Name a place people get a tattoo and regret it later.', ['Lower back', 31], ['Neck', 17], ['Face', 14], ['Ring finger', 11], ['Chest', 9], ['Ankle', 7], ['Butt', 7], ['Knuckles', 4]],
+  ['Name a job people fantasize about dating.', ['Firefighter', 27], ['Doctor / Nurse', 20], ['Bartender', 13], ['Athlete', 11], ['Pilot', 9], ['Cop', 8], ['Personal trainer', 7], ['Musician', 5]],
+  ['Name something you\'d find in a nightstand drawer.', ['Condoms', 24], ['A book', 16], ['Lotion', 15], ['Chargers', 12], ['Medicine', 11], ['A flashlight', 8], ['Tissues', 7], ['Something with batteries', 7]],
+  ['Name something people do after one too many glasses of wine at Thanksgiving.', ['Overshare', 26], ['Bring up politics', 21], ['Fall asleep', 17], ['Cry', 11], ['Tell the old stories', 10], ['Start an argument', 8], ['Flirt with an in-law', 4], ['Sing', 3]],
+  ['Name a reason thin walls are a problem.', ['Hearing the neighbors\' "fun"', 34], ['Loud TV', 17], ['Arguments', 15], ['Snoring', 13], ['Music', 10], ['A crying baby', 7], ['Phone calls', 4]],
+  ['Name something people say to get out of a second date.', ['"I\'m really busy"', 29], ['"I\'m not ready for anything"', 22], ['"Let\'s just be friends"', 18], ['"I got back with my ex"', 11], ['"I\'m moving"', 8], ['Nothing at all', 7], ['"It\'s not you, it\'s me"', 5]]
+];
+
+// Thanksgiving & Family: the dinner table, the relatives and the leftovers.
+const FAMILY = [
+  ['Name something everyone fights over at Thanksgiving dinner.', ['The last roll', 22], ['The drumstick', 20], ['Politics', 17], ['The good seat', 12], ['The TV remote', 11], ['The last slice of pie', 10], ['Who does the dishes', 5], ['The wishbone', 3]],
+  ['Name something people do after Thanksgiving dinner.', ['Nap', 36], ['Watch football', 24], ['Eat pie', 14], ['Do the dishes', 10], ['Unbutton their pants', 7], ['Go for a walk', 5], ['Play games', 4]],
+  ['Name something that goes wrong when cooking a turkey.', ['It\'s dry', 32], ['Still frozen', 23], ['Burned', 16], ['Undercooked', 12], ['Left the giblet bag in', 8], ['It caught fire', 5], ['Dropped it', 4]],
+  ['Name a Thanksgiving food people only pretend to like.', ['Cranberry sauce', 31], ['Yams with marshmallows', 18], ['Green bean casserole', 17], ['Brussels sprouts', 12], ['Dry turkey', 9], ['Giblet gravy', 7], ['Jell-O salad', 4], ['Mincemeat pie', 2]],
+  ['Name something you\'re thankful for.', ['Family', 38], ['Health', 21], ['Friends', 13], ['Food', 9], ['A job', 7], ['A home', 6], ['Pets', 4], ['The day off', 2]],
+  ['Name someone who always shows up to Thanksgiving.', ['Grandma', 27], ['The uncle with opinions', 19], ['The cousins', 15], ['Someone\'s new date', 13], ['The aunt who talks a lot', 11], ['The neighbor', 6], ['The family dog', 5], ['A random plus-one', 4]],
+  ['Name something the kids\' table has that the grown-ups\' table doesn\'t.', ['Mac and cheese / Nuggets', 22], ['Plastic cups', 21], ['Spilled drinks', 16], ['Fun', 14], ['Crayons', 10], ['Paper plates', 8], ['Juice boxes', 6], ['No politics', 3]],
+  ['Name something an uncle does at every family gathering.', ['Tells the same stories', 26], ['Tells bad jokes', 22], ['Falls asleep on the couch', 17], ['Talks politics', 13], ['Drinks too much', 9], ['Mans the grill', 6], ['Pulls a quarter from your ear', 4], ['Asks about your job', 3]],
+  ['Name something Grandma always says.', ['"Have you eaten?"', 26], ['"You\'ve gotten so big"', 22], ['"Take some home"', 16], ['"When are you getting married?"', 12], ['"Give me a hug"', 9], ['"In my day…"', 8], ['"Put on a sweater"', 5], ['"You look thin"', 2]],
+  ['Name a kind of pie.', ['Pumpkin', 30], ['Apple', 26], ['Pecan', 15], ['Cherry', 9], ['Key lime', 6], ['Blueberry', 5], ['Sweet potato', 5], ['Chocolate cream', 4]],
+  ['Name something people do while waiting for the turkey.', ['Snack', 28], ['Watch the parade or the game', 25], ['Drink', 15], ['Hover in the kitchen', 11], ['Set the table', 9], ['Play games', 6], ['Catch up', 4], ['Complain they\'re hungry', 2]],
+  ['Name something you\'d see in the Thanksgiving Day parade.', ['Giant balloons', 37], ['Floats', 22], ['Marching bands', 16], ['Santa', 11], ['Singers lip-syncing', 6], ['Dancers', 5], ['Clowns', 3]],
+  ['Name a reason you\'d loosen your belt.', ['Ate too much', 61], ['Gained weight', 14], ['Sitting down', 10], ['It\'s too tight', 8], ['Long car ride', 4], ['The pants shrank', 3]],
+  ['Name something people do with Thanksgiving leftovers.', ['Make a sandwich', 36], ['Eat them for days', 18], ['Send them home with guests', 16], ['Make soup', 11], ['Freeze them', 9], ['Midnight snack', 6], ['Make a casserole', 4]],
+  ['Name something families do together on a holiday.', ['Eat', 30], ['Play board games', 19], ['Watch football', 14], ['Watch a movie', 12], ['Take a family photo', 9], ['Go for a walk', 6], ['Argue', 6], ['Play cards', 4]],
+  ['Name something that gets passed around the dinner table.', ['Mashed potatoes', 22], ['Rolls', 20], ['Gravy', 18], ['Salt and pepper', 14], ['Butter', 10], ['The turkey', 8], ['Gossip', 5], ['A cold', 3]],
+  ['Name something a host says when guests arrive.', ['"Come on in"', 27], ['"Let me take your coat"', 20], ['"Can I get you a drink?"', 18], ['"You made it!"', 13], ['"Shoes off, please"', 9], ['"Excuse the mess"', 8], ['"You shouldn\'t have"', 5]],
+  ['Name something a little kid does at a family dinner.', ['Refuses to eat', 26], ['Crawls under the table', 19], ['Spills a drink', 17], ['Says something embarrassing', 14], ['Cries', 10], ['Feeds the dog', 8], ['Falls asleep', 4], ['Plays with the food', 2]],
+  ['Name a game that ends in a family argument.', ['Monopoly', 51], ['Uno', 14], ['Scrabble', 9], ['Poker / Cards', 8], ['Charades', 6], ['Risk', 5], ['Trivial Pursuit', 4], ['Sorry!', 3]],
+  ['Name something Dad does while "watching" the game.', ['Falls asleep', 41], ['Yells at the TV', 23], ['Eats', 13], ['Checks his phone', 9], ['Coaches from the couch', 8], ['Drinks a beer', 6]],
+  ['Name something you\'d see in an old family photo album.', ['Bad haircuts', 25], ['Baby pictures', 23], ['Wedding photos', 15], ['Old cars', 10], ['Ugly outfits', 10], ['Relatives you don\'t know', 8], ['Vacations', 6], ['Mustaches', 3]],
+  ['Name something Mom reminds you to do no matter how old you are.', ['Call her', 26], ['Wear a jacket', 21], ['Eat something', 15], ['Drive safe', 14], ['Go to the doctor', 9], ['Say thank you', 6], ['Get some sleep', 5], ['Text when you get home', 4]],
+  ['Name something people say they\'ll do after the big meal but never do.', ['Go for a walk', 30], ['Do the dishes', 23], ['Start a diet', 19], ['Skip dessert', 12], ['Play football outside', 8], ['Stay awake', 5], ['Leave early', 3]],
+  ['Name something grown siblings still fight about.', ['Who Mom likes best', 24], ['Money', 20], ['Who hosts the holidays', 15], ['Childhood grudges', 13], ['Politics', 11], ['Who looks after the parents', 9], ['The inheritance', 5], ['Board games', 3]],
+  ['Name something that\'s stuffed.', ['A turkey', 35], ['A teddy bear', 19], ['A pepper', 12], ['A pillow', 9], ['Pizza crust', 8], ['An olive', 7], ['Your stomach', 6], ['A suitcase', 4]],
+  ['Name a fall activity.', ['Apple picking', 20], ['The pumpkin patch', 20], ['Jumping in leaves', 17], ['Football', 14], ['A hayride', 10], ['A corn maze', 8], ['A bonfire', 7], ['Carving pumpkins', 4]]
+];
+
+// Work & School.
+const WORK = [
+  ['Name something people do in a meeting instead of paying attention.', ['Check their phone', 33], ['Doodle', 21], ['Daydream', 16], ['Answer emails', 12], ['Watch the clock', 8], ['Snack', 5], ['Shop online', 3], ['Fall asleep', 2]],
+  ['Name something people take home from work.', ['Pens', 37], ['Printer paper', 14], ['Toilet paper', 11], ['Snacks / Coffee', 11], ['Sticky notes', 9], ['Stress', 8], ['A stapler', 6], ['Someone\'s lunch', 4]],
+  ['Name something people write in a work email that really means something else.', ['"Per my last email"', 31], ['"Just circling back"', 20], ['"Thanks in advance"', 14], ['"As discussed"', 11], ['"Friendly reminder"', 10], ['"Let\'s take this offline"', 8], ['"Hope this helps"', 6]],
+  ['Name something a substitute teacher has to deal with.', ['Kids switching names', 27], ['Nobody listens', 24], ['Paper airplanes', 14], ['"Our teacher lets us"', 13], ['Kids on phones', 9], ['Begging for a movie', 8], ['Bathroom requests', 5]],
+  ['Name something people do on their lunch break.', ['Eat', 34], ['Scroll their phone', 21], ['Run errands', 13], ['Take a walk', 11], ['Nap in the car', 8], ['Work anyway', 6], ['Gossip', 4], ['Go to the gym', 3]],
+  ['Name a job people think is easy but isn\'t.', ['Teacher', 24], ['Server', 21], ['Stay-at-home parent', 15], ['Cashier', 11], ['Nurse', 10], ['Farmer', 7], ['Lifeguard', 6], ['Truck driver', 6]],
+  ['Name an excuse for not doing your homework.', ['The dog ate it', 34], ['Left it at home', 21], ['I was sick', 13], ['The printer broke', 12], ['Didn\'t know it was due', 8], ['I had practice', 6], ['My sibling ruined it', 4], ['The internet was out', 2]],
+  ['Name something you\'d find on an office desk.', ['A computer', 26], ['A coffee mug', 19], ['Family photos', 16], ['Pens', 12], ['A stapler', 8], ['Sticky notes', 8], ['A plant', 6], ['A candy dish', 5]],
+  ['Name something people do on a video call when the camera is off.', ['Eat', 24], ['Stay in pajamas', 21], ['Do chores', 15], ['Scroll their phone', 14], ['Lie in bed', 10], ['Use the bathroom', 7], ['Walk the dog', 5], ['Nap', 4]],
+  ['Name something teachers take away from students.', ['Phones', 43], ['Gum / Candy', 14], ['Toys', 13], ['Notes', 10], ['Hats', 7], ['Earbuds', 6], ['Trading cards', 5], ['A slingshot', 2]],
+  ['Name a reason someone gets fired.', ['Always late', 24], ['Stealing', 21], ['Not doing the work', 16], ['Fighting with the boss', 12], ['Sleeping on the job', 9], ['Something they posted', 8], ['Lying', 6], ['Drinking at work', 4]],
+  ['Name something everyone remembers about high school.', ['Prom', 23], ['Their friends', 18], ['Football games', 14], ['A favorite teacher', 12], ['Cafeteria food', 10], ['Their locker', 8], ['Graduation', 8], ['Their first car', 7]],
+  ['Name something you\'d see in a school cafeteria.', ['Trays', 23], ['Pizza', 19], ['Milk cartons', 17], ['Lunch ladies', 14], ['Long tables', 11], ['Tater tots', 7], ['A vending machine', 5], ['Mystery meat', 4]],
+  ['Name something people do on their last day at a job.', ['Say goodbye', 26], ['Pack up the desk', 24], ['Eat cake', 14], ['Slack off', 13], ['Turn in their keys', 9], ['Take some supplies', 6], ['Tell off the boss', 5], ['Send a farewell email', 3]],
+  ['Name a class everybody liked.', ['Gym', 30], ['Art', 19], ['Lunch', 14], ['Music / Band', 11], ['Recess', 9], ['Shop', 7], ['Drama', 5], ['Cooking / Home ec', 5]],
+  ['Name something the boss says that makes everyone groan.', ['"Quick meeting"', 26], ['"We need you Saturday"', 22], ['"Team-building exercise"', 16], ['"Got a minute?"', 13], ['"Mandatory fun"', 8], ['"We\'re like a family"', 8], ['"No raises this year"', 7]]
+];
+
+// Travel & Vacation.
+const TRAVEL = [
+  ['Name something people forget to pack.', ['Toothbrush', 30], ['Phone charger', 25], ['Underwear', 13], ['Socks', 9], ['Deodorant', 8], ['Swimsuit', 6], ['Medication', 5], ['Pajamas', 4]],
+  ['Name something annoying on an airplane.', ['A crying baby', 30], ['A seat kicker', 20], ['No legroom', 15], ['The seat in front reclining', 11], ['A chatty neighbor', 9], ['Delays', 7], ['An armrest hog', 5], ['Smelly food', 3]],
+  ['Name something people take from a hotel room.', ['Shampoo / Soap', 38], ['Towels', 19], ['Pens / Notepad', 13], ['The robe', 10], ['Slippers', 7], ['Coffee / Tea', 6], ['Hangers', 4], ['A pillow', 3]],
+  ['Name a city tourists love.', ['New York', 26], ['Paris', 19], ['Las Vegas', 14], ['London', 11], ['Rome', 9], ['Orlando', 8], ['Tokyo', 7], ['San Diego', 6]],
+  ['Name something people buy at the airport.', ['Water', 26], ['Snacks', 22], ['A magazine or book', 14], ['Coffee', 13], ['A neck pillow', 9], ['Headphones / Charger', 7], ['Souvenirs', 5], ['Gum', 4]],
+  ['Name something people do on a cruise.', ['Eat', 31], ['Drink', 20], ['Sunbathe', 14], ['Gamble', 11], ['Swim', 8], ['See a show', 7], ['Shore excursions', 5], ['Get seasick', 4]],
+  ['Name something you see at a theme park.', ['Roller coasters', 28], ['Long lines', 24], ['Costumed characters', 13], ['Overpriced food', 12], ['Crying kids', 8], ['Strollers', 6], ['Churros', 5], ['Matching family shirts', 4]],
+  ['Name something that ruins a vacation.', ['Bad weather', 30], ['Getting sick', 21], ['Lost luggage', 14], ['A canceled flight', 12], ['Sunburn', 8], ['Fighting with family', 7], ['A bad hotel', 5], ['A lost wallet or passport', 3]],
+  ['Name something tourists do that locals hate.', ['Stop in the middle of the sidewalk', 24], ['Take photos of everything', 21], ['Drive slow', 17], ['Ask for directions', 11], ['Wear fanny packs', 9], ['Block the escalator', 8], ['Crowd the beach', 6], ['Complain about prices', 4]],
+  ['Name a souvenir people bring home.', ['T-shirt', 28], ['Magnet', 21], ['Keychain', 16], ['Shot glass', 12], ['Postcard', 8], ['Mug', 6], ['Snow globe', 5], ['Seashells', 4]],
+  ['Name something that\'s in every hotel room.', ['A bed', 23], ['A TV', 20], ['Tiny shampoo', 15], ['A mini fridge', 12], ['A Bible', 9], ['An ironing board', 8], ['A safe', 7], ['A coffee maker', 6]],
+  ['Name something people do the minute they get home from vacation.', ['Unpack', 24], ['Do laundry', 21], ['Sleep in their own bed', 19], ['Shower', 12], ['Check the mail', 9], ['Pick up the pet', 7], ['Order food', 5], ['Look at the photos', 3]],
+  ['Name a country people dream of visiting.', ['Italy', 24], ['Japan', 17], ['France', 14], ['Australia', 12], ['Greece', 10], ['Ireland', 9], ['Mexico', 7], ['Egypt', 7]],
+  ['Name something you do at a rest stop.', ['Use the bathroom', 43], ['Stretch', 18], ['Buy snacks', 15], ['Walk the dog', 9], ['Nap', 7], ['Check the map', 5], ['Switch drivers', 3]],
+  ['Name something people post from vacation.', ['Sunset / Beach photos', 30], ['Their feet by the pool', 18], ['Food pictures', 17], ['Selfies', 14], ['The plane wing', 9], ['Drinks', 7], ['The hotel view', 5]],
+  ['Name something that\'s different in another country.', ['The language', 31], ['The food', 21], ['The money', 15], ['Which side they drive on', 12], ['The outlets', 8], ['The toilets', 6], ['Tipping', 4], ['The time zone', 3]]
+];
+
+// More Fast Money.
+const FAST2 = [
+  ['Name a side dish.', ['Mashed potatoes', 34], ['Fries', 21], ['Salad', 15], ['Mac and cheese', 12], ['Stuffing', 9], ['Coleslaw', 5], ['Rice', 4]],
+  ['Name something you put whipped cream on.', ['Pumpkin pie', 46], ['Hot chocolate', 19], ['Ice cream sundae', 14], ['Strawberries', 9], ['Waffles / Pancakes', 8], ['Coffee', 4]],
+  ['Name a color of fall leaves.', ['Orange', 37], ['Red', 31], ['Yellow', 22], ['Brown', 8], ['Gold', 2]],
+  ['How many people are at your Thanksgiving table?', ['10', 26], ['12', 22], ['8', 19], ['6', 13], ['15', 11], ['20', 9]],
+  ['Name something you put gravy on.', ['Mashed potatoes', 51], ['Turkey', 24], ['Biscuits', 11], ['Stuffing', 8], ['Fries', 4], ['Everything', 2]],
+  ['Name a family member.', ['Mom', 36], ['Dad', 22], ['Grandma', 14], ['Brother', 10], ['Sister', 9], ['Uncle', 5], ['Cousin', 4]],
+  ['Name a bird people eat.', ['Chicken', 49], ['Turkey', 36], ['Duck', 9], ['Goose', 3], ['Quail', 2], ['Pheasant', 1]],
+  ['Name something you carve.', ['Turkey', 41], ['Pumpkin', 34], ['Wood', 13], ['Ham', 6], ['Ice', 3], ['A roast', 3]],
+  ['Name a utensil.', ['Fork', 46], ['Spoon', 28], ['Knife', 21], ['Spatula', 3], ['Chopsticks', 2]],
+  ['Name a football team.', ['Cowboys', 29], ['Chiefs', 16], ['49ers', 13], ['Patriots', 12], ['Packers', 10], ['Eagles', 8], ['Chargers', 7], ['Raiders', 5]],
+  ['Name something you sit on.', ['Chair', 44], ['Couch', 31], ['Stool', 8], ['Bench', 7], ['The floor', 5], ['A bed', 5]],
+  ['Name a nut.', ['Peanut', 31], ['Almond', 22], ['Walnut', 15], ['Cashew', 14], ['Pecan', 12], ['Pistachio', 6]],
+  ['Name a hot drink.', ['Coffee', 51], ['Tea', 22], ['Hot chocolate', 20], ['Apple cider', 5], ['Hot toddy', 2]],
+  ['Name a board game.', ['Monopoly', 46], ['Scrabble', 13], ['Clue', 11], ['Checkers', 9], ['Chess', 8], ['Sorry!', 7], ['Life', 6]],
+  ['What time do you eat dinner?', ['6', 41], ['7', 26], ['5', 17], ['8', 11], ['9', 3], ['4', 2]],
+  ['Name something in a salad.', ['Lettuce', 46], ['Tomato', 21], ['Cucumber', 11], ['Croutons', 9], ['Dressing', 7], ['Carrots', 4], ['Cheese', 2]],
+  ['Name something you wear on your head.', ['Hat', 58], ['Beanie', 12], ['Helmet', 9], ['Headband', 8], ['Sunglasses', 6], ['Crown', 4], ['Wig', 3]],
+  ['Name a month in the fall.', ['October', 44], ['November', 31], ['September', 25]],
+  ['Name a kind of potato dish.', ['Mashed', 38], ['French fries', 26], ['Baked', 18], ['Scalloped', 7], ['Hash browns', 6], ['Tater tots', 5]],
+  ['Name a tree.', ['Oak', 28], ['Pine', 25], ['Maple', 18], ['Palm', 12], ['Apple', 9], ['Birch', 5], ['Willow', 3]],
+  ['How many slices of pie is too many?', ['3', 37], ['4', 24], ['2', 18], ['5', 12], ['There is no such thing', 6], ['10', 3]],
+  ['Name something that makes you sleepy.', ['Turkey', 28], ['A big meal', 24], ['Wine', 14], ['A boring movie', 12], ['Medicine', 9], ['Warm milk', 7], ['A long drive', 6]],
+  ['Name a number between 1 and 10.', ['7', 34], ['3', 16], ['5', 14], ['8', 11], ['4', 9], ['2', 8], ['9', 8]],
+  ['Name a car brand.', ['Ford', 26], ['Toyota', 24], ['Honda', 17], ['Chevy', 14], ['Tesla', 9], ['BMW', 6], ['Jeep', 4]],
+  ['Name a pizza chain.', ['Domino\'s', 33], ['Pizza Hut', 28], ['Little Caesars', 17], ['Papa John\'s', 14], ['Round Table', 5], ['Costco', 3]],
+  ['Name something you find in a couch.', ['Loose change', 41], ['The remote', 27], ['Crumbs', 16], ['Pens', 6], ['A sock', 5], ['Toys', 5]],
+  ['Name a relative you see once a year.', ['Cousin', 34], ['Uncle', 23], ['Aunt', 20], ['Grandparents', 12], ['In-laws', 7], ['Great-aunt', 4]],
+  ['Name a color of M&M.', ['Red', 27], ['Blue', 23], ['Green', 19], ['Yellow', 14], ['Brown', 10], ['Orange', 7]],
+  ['Name something you spread on a roll.', ['Butter', 71], ['Jam', 11], ['Honey', 8], ['Gravy', 5], ['Cream cheese', 3], ['Mayo', 2]],
+  ['Name a place people watch the big game.', ['Living room', 46], ['A bar', 24], ['A friend\'s house', 14], ['The stadium', 11], ['The garage', 3], ['Their phone', 2]],
+  ['How many hours does it take to cook a turkey?', ['4', 37], ['3', 23], ['5', 19], ['6', 11], ['2', 6], ['8', 4]],
+  ['Name a dessert topping.', ['Whipped cream', 43], ['Chocolate syrup', 19], ['Sprinkles', 15], ['Ice cream', 11], ['Caramel', 7], ['A cherry', 5]]
+];
+
 function build(list, prefix, pack) {
   return list.map((row, i) => ({
     id: prefix + (i + 1),
@@ -551,20 +814,23 @@ function build(list, prefix, pack) {
 // Question packs the host can switch on in the lobby.
 // Ids: one letter per pack ("c" is reserved for the host's own questions, "f" for Fast Money).
 const PACKS = [
-  { id: 'general', name: 'General', blurb: 'A bit of everything.', adult: false, questions: build(GENERAL, 'm', 'general') },
-  { id: 'sports', name: 'Sports', blurb: 'Games, fans and gym excuses.', adult: false, questions: build(SPORTS.concat(SPORTS2), 's', 'sports') },
-  { id: 'cars', name: 'Cars', blurb: 'Driving, drivers and what breaks.', adult: false, questions: build(CARS.concat(CARS2), 'k', 'cars') },
-  { id: 'holidays', name: 'Holidays', blurb: 'Christmas to the Fourth of July.', adult: false, questions: build(HOLIDAYS.concat(HOLIDAYS2), 'h', 'holidays') },
-  { id: 'food', name: 'Food & Drink', blurb: 'Eating out, snacks and bar orders.', adult: false, questions: build(FOOD.concat(FOOD2), 'd', 'food') },
-  { id: 'screen', name: 'Movies, TV & Music', blurb: 'Pop culture.', adult: false, questions: build(SCREEN.concat(SCREEN2), 'e', 'screen') },
-  { id: 'history', name: 'History', blurb: 'Kings, wars, inventions and the old days.', adult: false, questions: build(HISTORY.concat(HISTORY2), 'y', 'history') },
-  { id: 'animals', name: 'Animals', blurb: 'Pets, zoo animals and bugs.', adult: false, questions: build(ANIMALS.concat(ANIMALS2), 'a', 'animals') },
-  { id: 'kids', name: 'Kids', blurb: 'Easy ones written for younger players.', adult: false, questions: build(KIDS.concat(KIDS2), 'j', 'kids') },
-  { id: 'late', name: 'Late Night', blurb: 'Adults only: dating, drinking, bad decisions.', adult: true, questions: build(LATE.concat(LATE2), 'n', 'late') }
+  { id: 'general', name: 'General', blurb: 'A bit of everything.', adult: false, questions: build(GENERAL.concat(GENERAL2), 'm', 'general') },
+  { id: 'sports', name: 'Sports', blurb: 'Games, fans and gym excuses.', adult: false, questions: build(SPORTS.concat(SPORTS2, SPORTS3), 's', 'sports') },
+  { id: 'cars', name: 'Cars', blurb: 'Driving, drivers and what breaks.', adult: false, questions: build(CARS.concat(CARS2, CARS3), 'k', 'cars') },
+  { id: 'family', name: 'Thanksgiving & Family', blurb: 'Turkey, relatives and the leftovers.', adult: false, questions: build(FAMILY, 't', 'family') },
+  { id: 'holidays', name: 'Holidays', blurb: 'Christmas to the Fourth of July.', adult: false, questions: build(HOLIDAYS.concat(HOLIDAYS2, HOLIDAYS3), 'h', 'holidays') },
+  { id: 'food', name: 'Food & Drink', blurb: 'Eating out, snacks and bar orders.', adult: false, questions: build(FOOD.concat(FOOD2, FOOD3), 'd', 'food') },
+  { id: 'screen', name: 'Movies, TV & Music', blurb: 'Pop culture.', adult: false, questions: build(SCREEN.concat(SCREEN2, SCREEN3), 'e', 'screen') },
+  { id: 'history', name: 'History', blurb: 'Kings, wars, inventions and the old days.', adult: false, questions: build(HISTORY.concat(HISTORY2, HISTORY3), 'y', 'history') },
+  { id: 'animals', name: 'Animals', blurb: 'Pets, zoo animals and bugs.', adult: false, questions: build(ANIMALS.concat(ANIMALS2, ANIMALS3), 'a', 'animals') },
+  { id: 'kids', name: 'Kids', blurb: 'Easy ones written for younger players.', adult: false, questions: build(KIDS.concat(KIDS2, KIDS3), 'j', 'kids') },
+  { id: 'work', name: 'Work & School', blurb: 'Bosses, meetings, homework and the cafeteria.', adult: false, questions: build(WORK, 'w', 'work') },
+  { id: 'travel', name: 'Travel & Vacation', blurb: 'Airports, hotels, road trips and tourists.', adult: false, questions: build(TRAVEL, 'v', 'travel') },
+  { id: 'late', name: 'Late Night', blurb: 'Adults only: dating, drinking, bad decisions.', adult: true, questions: build(LATE.concat(LATE2, LATE3), 'n', 'late') }
 ];
 
 module.exports = {
   packs: PACKS,
   main: [].concat(...PACKS.map(p => p.questions)),
-  fast: build(FAST, 'f')
+  fast: build(FAST.concat(FAST2), 'f')
 };

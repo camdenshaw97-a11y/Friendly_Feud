@@ -8,6 +8,21 @@ Times are Pacific. The code in brackets is the GitHub commit for that change: on
 **Commits** and click it to see exactly which lines changed, or to get the game back to how it
 was at that point.
 
+## 1.10 · November 26, 2026 (Thanksgiving)
+
+**184 new questions and three new packs**
+- **Thanksgiving & Family** (new pack, 26 questions): the turkey, the relatives, the kids' table,
+  the leftovers. "Name something an uncle does at every family gathering."
+- **Work & School** (new, 16) and **Travel & Vacation** (new, 16).
+- **Every existing pack got more**: General +16 (86), Sports +12, Cars +10, Holidays +13, Food &
+  Drink +12, Movies/TV/Music +12, History +12, Animals +12, Kids +12, Late Night +15.
+- **Fast Money** has 32 more quick ones (72 in all), several of them about the dinner table.
+- The bank is now 614 questions (it was 430). Anything a little inappropriate is in **Late Night**
+  only, which is still off until the host switches it on and still wears its 18+ tag.
+- The old questions keep their places, so the TV's memory of what you have already played still
+  holds; the new ones simply have not been seen yet.
+- Nothing else changed: same rules, same screens.
+
 ## 1.9 · November 17, 2026, 12:20 am
 
 **A new look on every screen**
