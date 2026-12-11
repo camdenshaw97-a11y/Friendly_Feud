@@ -93,6 +93,7 @@ const server = http.createServer((req, res) => {
   try { u = new URL(req.url, 'http://localhost'); } catch (e) { res.writeHead(400); return res.end(); }
   let p = decodeURIComponent(u.pathname);
   if (p === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
+  if (p === '/rooms') return listRooms(req, res);
   if (p === '/version') { res.writeHead(200, { 'content-type': 'text/plain', 'cache-control': 'no-store' }); return res.end(BUILD); }
   if (p === '/uptime') {              // when this server last started: handy for telling whether it restarted
     res.writeHead(200, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
@@ -178,13 +179,36 @@ function shuffle(a) {
   return a;
 }
 
+// Every room code starts with this game's own letter, so the Game Night hub can tell from a code
+// alone which game it belongs to (and wake only that one). The other three letters are random.
+const CODE_LETTER = 'F';
 function makeCode() {
   const letters = 'BCDFGHJKLMNPQRSTVWXZ'; // no vowels: no accidental words
   for (;;) {
-    let c = '';
-    for (let i = 0; i < 4; i++) c += letters[crypto.randomInt(letters.length)];
+    let c = CODE_LETTER;
+    for (let i = 1; i < 4; i++) c += letters[crypto.randomInt(letters.length)];
     if (!rooms.has(c)) return c;
   }
+}
+
+// GET /rooms: the rooms open right now, for the hub's "Join a game" button. Only the codes, how
+// many people are in and whether the game has started. No names, nothing else.
+const HUB = 'https://friendgamenight.onrender.com';
+const LIST_IDLE_MS = 45 * 60 * 1000;
+function listRooms(req, res) {
+  const now = Date.now(), list = [];
+  for (const [code, room] of rooms) {
+    if (now - (room.touched || 0) > LIST_IDLE_MS) continue;
+    let players = 0;
+    if (room.players && typeof room.players.values === 'function') for (const pl of room.players.values()) if (pl && !pl.bot) players++;
+    list.push({ code, players, started: !!room.game, idle: Math.max(0, Math.round((now - (room.touched || now)) / 60000)) });
+  }
+  list.sort((a, b) => a.idle - b.idle);
+  const origin = req.headers.origin === HUB ? HUB : null;
+  const head = { 'content-type': 'application/json', 'cache-control': 'no-store', vary: 'Origin' };
+  if (origin) head['access-control-allow-origin'] = origin;
+  res.writeHead(200, head);
+  res.end(JSON.stringify({ game: 'feud', letter: CODE_LETTER, rooms: list.slice(0, 12) }));
 }
 
 function clean(s, max) {
