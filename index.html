@@ -551,7 +551,11 @@
   $('#ver').textContent = 'VERSION ' + F.VERSION;
   F.pressFx();
 
-  function show(id) {
+  // A new screen always opens at its top (the join page's scroll, or the phone keyboard's, would otherwise carry over).
+
+  var shownView = null;
+
+  function show(id) { if (id !== shownView) { shownView = id; window.scrollTo(0, 0); }
     document.querySelectorAll('.view').forEach(function (n) { n.classList.toggle('on', n.id === id); });
     document.querySelector('meta[name=theme-color]').setAttribute('content', id === 'join' ? '#0d2485' : '#030726');
   }

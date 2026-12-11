@@ -199,8 +199,12 @@ function listRooms(req, res) {
   const now = Date.now(), list = [];
   for (const [code, room] of rooms) {
     if (now - (room.touched || 0) > LIST_IDLE_MS) continue;
+    // Count only phones connected right now, and leave off a room nobody has open (no phone, no TV),
+    // so the hub never offers a game everyone has walked away from.
     let players = 0;
-    if (room.players && typeof room.players.values === 'function') for (const pl of room.players.values()) if (pl && !pl.bot) players++;
+    if (room.players && typeof room.players.values === 'function') for (const pl of room.players.values()) if (pl && !pl.bot && pl.connected) players++;
+    const screens = room.displays || room.tvs;
+    if (!players && !(screens && screens.size)) continue;
     list.push({ code, players, started: !!room.game, idle: Math.max(0, Math.round((now - (room.touched || now)) / 60000)) });
   }
   list.sort((a, b) => a.idle - b.idle);
