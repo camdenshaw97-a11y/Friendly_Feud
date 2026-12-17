@@ -6,7 +6,7 @@
   // Change this to rename the game everywhere.
   F.TITLE = 'FRIEND FEUD';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.12';
+  F.VERSION = '1.13';
   // Shown in the TV lobby while lobby.mp3 is playing. Change it if you change the recording.
   F.MUSIC_CREDIT = 'Music: “Private Eye” by Kevin MacLeod (incompetech.com) · CC BY 3.0';
 
@@ -587,4 +587,188 @@
     };
     return api;
   })();
+})();
+
+/* ---- Game Night: back to the hub ----
+   The same block is at the end of common.js in every game on Game Night, so the way back looks
+   and works the same everywhere. On a phone the house button sits in the game's own top bar
+   when there is one (GN.dock), otherwise in a corner. On the TV it is a small "Game Night" tab at
+   the top that fades out until someone moves the mouse. If this page is in a room, it asks first.
+   The only line that differs between games is GN below. */
+(function () {
+  'use strict';
+  var HUB = 'https://friendgamenight.onrender.com/';
+  var GN = { phone: 'top-left', tv: 'top-center', dock: '.view.on .bar > :first-child', before: '', cls: '' };
+  // phone/tv: top-left, top-center, top-right, bottom-left… for the loose button.
+  // dock: selectors (comma = try in order) for a bar on the phone page to sit in; before: put it
+  // in front of this child (else first); cls: the game's own small round button class.
+  if (window.__gnHome) return;
+  window.__gnHome = true;
+
+  // Know whether this page is in a room: any live connection means leaving needs a yes.
+  var socks = [];
+  var Native = window.WebSocket;
+  if (Native) {
+    var Wrapped = function (url, protocols) {
+      var s = protocols === undefined ? new Native(url) : new Native(url, protocols);
+      socks.push(s);
+      return s;
+    };
+    Wrapped.prototype = Native.prototype;
+    ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'].forEach(function (k) { Wrapped[k] = Native[k]; });
+    window.WebSocket = Wrapped;
+  }
+  function inRoom() {
+    socks = socks.filter(function (s) { return s.readyState === 0 || s.readyState === 1; });
+    return socks.length > 0;
+  }
+
+  function start() {
+    if (!document.body || document.getElementById('gn-home')) return;
+    var tv = /^\/tv(\.html)?\/?$/.test(location.pathname);
+    var pos = (tv ? GN.tv : GN.phone) || 'top-left';
+    var v = pos.split('-');
+    var side = v[1] === 'center' ? 'left:50%;margin-left:-58px' : v[1] + ':calc(10px + env(safe-area-inset-' + v[1] + ',0px))';
+
+    var css = document.createElement('style');
+    css.textContent =
+      '#gn-home{position:fixed;' + v[0] + ':calc(10px + env(safe-area-inset-' + v[0] + ',0px));' + side + ';' +
+      'z-index:45;display:flex;align-items:center;gap:7px;height:36px;min-width:36px;padding:0 9px;box-sizing:border-box;margin:0;' +
+      'border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(7,11,36,.62);color:#fff;cursor:pointer;' +
+      'font:700 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;' +
+      'backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.3);opacity:.8;transition:opacity .35s,transform .15s}' +
+      '#gn-home:hover,#gn-home:focus-visible{opacity:1}#gn-home:active{transform:scale(.94)}' +
+      '#gn-home:focus-visible{outline:2px solid #F7C948;outline-offset:2px}' +
+      '#gn-home svg{width:18px;height:18px;flex:none;display:block}' +
+      '#gn-home span{display:none;white-space:nowrap}' +
+      '#gn-home.gn-tv{height:40px;padding:0 14px 0 11px;font-size:15px}#gn-home.gn-tv span{display:inline}' +
+      '#gn-home.gn-tv.gn-rest{opacity:0;pointer-events:none}#gn-home.gn-off{display:none}' +
+      '#gn-dock{flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;vertical-align:middle}' +
+      '#gn-dock.gn-plain{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 8px 0 0;border-radius:50%;' +
+      'border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:inherit}' +
+      '#gn-dock svg{width:1.15em;height:1.15em;display:block;margin:auto}#gn-dock.gn-plain svg{width:17px;height:17px}' +
+      '#gn-dock:focus-visible{outline:2px solid #F7C948;outline-offset:2px}' +
+      '#gn-sheet{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;' +
+      'background:rgba(4,6,20,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:gnIn .18s ease-out;' +
+      'font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#gn-sheet .gn-box{width:100%;max-width:340px;background:#0E1542;color:#fff;border:2px solid #2B3784;border-radius:18px;padding:22px 20px 18px;' +
+      'text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.55)}' +
+      '#gn-sheet h2{margin:0 0 8px;font-size:20px;font-weight:800;color:#fff;letter-spacing:0;text-transform:none}' +
+      '#gn-sheet p{margin:0 0 18px;font-size:15px;color:#C9CFF2}' +
+      '#gn-sheet button{display:block;width:100%;margin:0 0 10px;padding:13px 16px;border-radius:12px;font-family:inherit;font-size:16px;font-weight:800;line-height:1.2;cursor:pointer;' +
+      'letter-spacing:0;text-transform:none;-webkit-tap-highlight-color:transparent}' +
+      '#gn-sheet .gn-go{background:#F7C948;color:#070B24;border:0;box-shadow:0 3px 0 #B8901E}' +
+      '#gn-sheet .gn-stay{background:transparent;color:#fff;border:1px solid #2B3784;margin:0}' +
+      '#gn-sheet button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+      '@keyframes gnIn{from{opacity:0}to{opacity:1}}' +
+      '@media print{#gn-home,#gn-sheet{display:none}}';
+    document.head.appendChild(css);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'gn-home';
+    if (tv) btn.className = 'gn-tv';
+    btn.setAttribute('aria-label', 'Back to Game Night');
+    btn.title = 'Back to Game Night to switch games';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg><span>Game Night</span>';
+    document.body.appendChild(btn);
+
+    // On the TV the button rests out of sight and comes back when the mouse moves.
+    if (tv) {
+      var rest = null;
+      var wake = function () {
+        btn.classList.remove('gn-rest');
+        clearTimeout(rest);
+        rest = setTimeout(function () { if (document.activeElement !== btn) btn.classList.add('gn-rest'); }, 4000);
+      };
+      ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(function (e) { window.addEventListener(e, wake, { passive: true }); });
+      btn.addEventListener('blur', wake);
+      wake();
+      clearTimeout(rest);
+      rest = setTimeout(function () { btn.classList.add('gn-rest'); }, 8000);
+    }
+
+    // Phone: sit in the game's own top bar while one is on screen. Games redraw their bars, so
+    // keep putting it back; the loose corner button shows only when there is no bar to sit in.
+    var HOUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.6V20h4.8v-5.6h3.4V20h4.8V9.6"/></svg>';
+    if (!tv && GN.dock) {
+      var dock = document.createElement('button');
+      dock.type = 'button';
+      dock.id = 'gn-dock';
+      dock.className = GN.cls || 'gn-plain';
+      dock.setAttribute('aria-label', 'Back to Game Night');
+      dock.title = 'Back to Game Night to switch games';
+      dock.innerHTML = HOUSE;
+      dock.addEventListener('click', press);
+      var seen = function (el) { return !!(el && el.offsetParent !== null); };
+      var place = function () {
+        var sels = GN.dock.split(','), host = null, i, list, j;
+        for (i = 0; i < sels.length && !host; i++) {
+          list = document.querySelectorAll(sels[i]);
+          for (j = 0; j < list.length; j++) if (seen(list[j])) { host = list[j]; break; }
+        }
+        if (host) {
+          var ref = GN.before ? host.querySelector(':scope > ' + GN.before) : host.firstChild;
+          if (dock.parentNode !== host || (ref && dock.nextSibling !== ref && ref !== dock)) host.insertBefore(dock, ref || null);
+        } else if (dock.parentNode) dock.parentNode.removeChild(dock);
+        var on = seen(dock);
+        if (btn.classList.contains('gn-off') !== on) btn.classList.toggle('gn-off', on);
+      };
+      new MutationObserver(place).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+      place();
+    }
+
+    function go() {
+      try { window.location.replace(HUB); } catch (e) { window.location.href = HUB; }
+    }
+
+    function ask() {
+      if (document.getElementById('gn-sheet')) return;
+      var back = document.activeElement;
+      var wrap = document.createElement('div');
+      wrap.id = 'gn-sheet';
+      wrap.setAttribute('role', 'dialog');
+      wrap.setAttribute('aria-modal', 'true');
+      wrap.setAttribute('aria-labelledby', 'gn-head');
+      wrap.innerHTML = '<div class="gn-box"><h2 id="gn-head">Switch games?</h2><p>' +
+        (tv ? 'This screen goes back to Game Night. Anyone still playing loses the big screen for this game.'
+            : 'This phone leaves the game and goes back to Game Night. Everyone else keeps playing.') +
+        '</p><button type="button" class="gn-go">Back to Game Night</button><button type="button" class="gn-stay">Stay in this game</button></div>';
+      function close() {
+        document.removeEventListener('keydown', key, true);
+        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        if (back && back.focus) try { back.focus(); } catch (e) { /* gone */ }
+      }
+      function key(e) {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+        else if (e.key === 'Tab') {
+          var b = wrap.querySelectorAll('button'), first = b[0], last = b[b.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        e.stopPropagation();
+      }
+      wrap.querySelector('.gn-go').onclick = go;
+      wrap.querySelector('.gn-stay').onclick = close;
+      wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+      ['pointerdown', 'touchstart', 'mousedown', 'keyup', 'keypress'].forEach(function (t) {
+        wrap.addEventListener(t, function (e) { e.stopPropagation(); });
+      });
+      document.addEventListener('keydown', key, true);
+      document.body.appendChild(wrap);
+      wrap.querySelector('.gn-stay').focus();
+    }
+
+    function press(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (inRoom()) ask(); else go();
+    }
+    btn.addEventListener('click', press);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
