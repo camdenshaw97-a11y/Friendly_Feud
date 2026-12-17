@@ -13,6 +13,7 @@ const zlib = require('zlib');
 const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 const BANK = require('./questions');
+const Profiles = require('./profiles');
 
 const PORT = process.env.PORT || 3000;
 // The pages normally live in a "public" folder. If they were uploaded loose,
@@ -297,7 +298,7 @@ function removeFromTeams(room, id) {
 function packRoom(room, lean) {
   const data = {
     v: BACKUP_V, at: Date.now(), code: room.code, adminToken: room.adminToken,
-    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost })),
+    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, gnp: p.gnp || '' })),
     teams: room.teams, hostId: room.hostId, settings: room.settings, custom: room.custom, used: [...room.used],
     chat: room.chat, chatAll: room.chatAll, chatSeq: room.chatSeq, chatEpoch: room.chatEpoch,
     game: room.game, history: lean ? [] : room.history, fxSeq: room.fxSeq
@@ -356,7 +357,7 @@ function restoreRoom(blob, code, token, idle) {
   // Nobody is connected yet: every phone walks back in with the pass it already holds.
   // For a moment each seat is kept for the phone holding its pass, so nobody can take one by typing the name.
   const hold = Date.now() + SEAT_HOLD_MS;
-  for (const p of d.players) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, connected: false, ws: null, hold });
+  for (const p of d.players) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, gnp: p.gnp || '', connected: false, ws: null, hold });
   const g = room.game, running = g && g.fm && g.fm.stage === 'run' && g.fm.endsAt;
   if (g && g.fo && g.fo.open) g.fo.openedAt = Date.now();          // buzz times shouldn't include the outage
   if (running) {                                                   // the clock stood still while the server was away
@@ -470,7 +471,7 @@ function startGame(room) {
   room.game = {
     phase: 'question', round: 1, mult: 1, sudden: false,
     rounds: room.settings.rounds,       // fixed for this game once it starts
-    scores: [0, 0], deck: [], winner: null, fm: null,
+    scores: [0, 0], deck: [], winner: null, fm: null, gid: rid(),
     stats: {}                           // per player, for the end-of-game awards
   };
   room.game.deck = buildDeck(room);
@@ -686,7 +687,26 @@ function doNext(room) {
     g.phase = 'gameOver';
     g.winner = g.scores[0] > g.scores[1] ? 0 : 1;
     fx(room, 'win', { team: g.winner });
+    reportProfiles(room);
   }
+}
+
+// Save the game to the stats of players who played as their Game Night profile (not the host).
+// Everyone on the winning family wins. Saved once per game, even after an undo past the end.
+function reportProfiles(room) {
+  const g = room.game;
+  if (!g || (g.gid && room.reported === g.gid)) return;
+  room.reported = g.gid || true;
+  const ps = [...room.players.values()].filter(p => p.team === 0 || p.team === 1);
+  Profiles.report({
+    game: 'feud', room: room.code, kind: 'versus', bots: false, humans: ps.length, meta: { rounds: g.round },
+    players: ps.map(p => {
+      const st = (g.stats && g.stats[p.id]) || {};
+      const s = { points: st.points || 0, answers: st.answers || 0, tops: st.tops || 0, strikes: st.strikes || 0 };
+      if (st.fastest != null) s.fastest = Math.round(st.fastest / 10) / 100;
+      return { gnp: p.gnp, won: p.team === g.winner, team: teamName(room, p.team), score: g.scores[p.team], place: p.team === g.winner ? 1 : 2, stats: s };
+    })
+  });
 }
 
 /* ------------------------------------------------------------ fast money */
@@ -1195,6 +1215,7 @@ function onMessage(ws, m) {
       p = { id: rid(6), token: rid(), name, team: null, isHost: false, connected: true, ws: null };
       room.players.set(p.id, p);
     }
+    p.gnp = Profiles.token(m.gnp) || p.gnp || '';
     attach(ws, room, p);
     send(ws, { t: 'joined', code: room.code, token: p.token, id: p.id });
     return pushAll(room);
@@ -1206,6 +1227,7 @@ function onMessage(ws, m) {
     // "wait": the room is missing and this server only just started, so the scoreboard is probably
     // about to bring the game back. Phones hold on to their seat and ask again instead of leaving.
     if (!p) return send(ws, { t: 'error', code: 'noroom', msg: 'That game has ended.', wait: !room && justStarted() });
+    if (Profiles.token(m.gnp)) p.gnp = Profiles.token(m.gnp);
     attach(ws, room, p);
     send(ws, { t: 'joined', code: room.code, token: p.token, id: p.id });
     return pushAll(room);
