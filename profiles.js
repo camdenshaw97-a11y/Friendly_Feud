@@ -14,7 +14,8 @@
 const URL_ = (process.env.SUPABASE_URL || 'SUPABASE_URL_HERE').replace(/\/+$/, '');
 const KEY = process.env.SUPABASE_KEY || 'SUPABASE_KEY_HERE';
 const RESULTS_KEY = process.env.RESULTS_KEY || '';
-const ON = !!RESULTS_KEY && /^https:\/\//.test(URL_) && !/_HERE$/.test(KEY);
+// https only, except a database on this machine (for testing).
+const ON = !!RESULTS_KEY && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(URL_ + '/') && !/_HERE$/.test(KEY);
 
 // A token as phones send it: 48 hex characters, or '' for a guest.
 function token(t) {

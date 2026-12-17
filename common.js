@@ -803,9 +803,8 @@
         var b = m[1].replace(/-/g, '+').replace(/_/g, '/');
         var p = JSON.parse(decodeURIComponent(escape(atob(b))));
         if (p && /^[0-9a-f]{32,64}$/.test(p.token || '')) {
-          var old = read();
           put(KEY, JSON.stringify({ token: p.token, name: p.name, emoji: p.emoji }));
-          if (!old || old.token !== p.token || p.use) put(USE, '1');   // just signed in on the hub: play as yourself
+          if (p.use) put(USE, '1');   // came back from signing in on the hub to play as themselves
         }
       } catch (e) { /* bad link: ignore */ }
     }
