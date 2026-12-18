@@ -11,8 +11,8 @@
  * - Needs RESULTS_KEY in the environment (Render env group "game-night-profiles"). Without it,
  *   report() does nothing.
  */
-const URL_ = (process.env.SUPABASE_URL || 'SUPABASE_URL_HERE').replace(/\/+$/, '');
-const KEY = process.env.SUPABASE_KEY || 'SUPABASE_KEY_HERE';
+const URL_ = (process.env.SUPABASE_URL || 'https://ptogfkqfmgibjxyobryf.supabase.co').replace(/\/+$/, '');
+const KEY = process.env.SUPABASE_KEY || 'sb_publishable_lWWXASaMVdpiTm9lmwC59g_sK8KamIw';
 const RESULTS_KEY = process.env.RESULTS_KEY || '';
 // https only, except a database on this machine (for testing).
 const ON = !!RESULTS_KEY && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(URL_ + '/') && !/_HERE$/.test(KEY);
