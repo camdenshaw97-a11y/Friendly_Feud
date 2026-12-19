@@ -375,6 +375,7 @@
   var admin = false;                              // true on the screen that started the room: its keyboard can buzz
   var board = F.Board($('#board'));
   var urlCode = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+  var FRAME = new URLSearchParams(location.search).get('frame') || '';   // inside a phone: 'own' or 'view' (phones.js)
 
   document.querySelectorAll('[data-title]').forEach(function (n) {       // the wordmark: FRIEND, a gold FEUD, and a strike tile
     var words = F.TITLE.split(' ');
@@ -440,7 +441,7 @@
   }
   $('#btnCreate').onclick = function () {
     busy(this);
-    begin({ t: 'create', used: F.store.get('feud.used', []), custom: F.savedQuestions() });
+    begin({ t: 'create', phones: FRAME === 'own' || undefined, used: F.store.get('feud.used', []), custom: F.savedQuestions() });
   };
   $('#btnResume').onclick = function () { busy(this); begin({ t: 'watch', code: room.code, token: room.token }); };
   // If this page reloaded itself to pick up an update, go straight back to the game it was showing.
@@ -460,6 +461,24 @@
     }, 1200);
   }
 
+  // Phones only (phones.js): this page can run inside a phone. frame=own is the TV of the phone that started the
+  // room: it starts the room, or picks it back up. frame=view is a view-only copy for the other phones, sound off.
+  if (FRAME) {
+    document.documentElement.classList.add('in-phone');
+    var inPhoneCss = document.createElement('style');
+    inPhoneCss.textContent = '#gn-home{display:none!important}';
+    document.head.appendChild(inPhoneCss);
+    if (FRAME === 'view') {
+      F.sfx.mute(true);
+      if (F.voice && F.voice.set) F.voice.set(false);
+      if (F.music) Object.keys(F.music).forEach(function (k) { if (typeof F.music[k] === 'function') F.music[k] = k === 'isOn' ? function () { return false; } : function () {}; });
+      try { window.speechSynthesis.speak = function () {}; } catch (e) { /* no speech */ }
+      room = { code: urlCode, token: null };
+      expecting = true; $('#btnResume').click();
+    } else if (urlCode && room && room.code === urlCode && room.token) { expecting = true; $('#btnResume').click(); }
+    else $('#btnCreate').click();
+  }
+
   function onMessage(m) {
     if (m.t === 'watching') { admin = !!m.admin; triedRestore = false; downAt = 0; expecting = false; stopWaiting(); $('#offline').classList.remove('on'); }
     else if (m.t === 'backup') {
@@ -469,6 +488,7 @@
       admin = true;
       room = { code: m.code, token: m.token };
       F.store.set('feud.tv', room);
+      if (FRAME && window.parent !== window) parent.postMessage({ gnBoard: 'created', code: m.code }, location.origin);
       backup = null; F.store.del('feud.backup');
       hello = { t: 'watch', code: room.code, token: room.token };
     } else if (m.t === 'error') {
@@ -489,7 +509,8 @@
           return;
         }
         stopWaiting(); $('#offline').classList.remove('on'); expecting = false;
-        F.store.del('feud.tv'); F.store.del('feud.backup'); backup = null; room = null; S = null; hello = null;
+        if (FRAME && window.parent !== window) parent.postMessage({ gnBoard: 'gone', code: room && room.code }, location.origin);
+        if (FRAME !== 'view') F.store.del('feud.tv'); F.store.del('feud.backup'); backup = null; room = null; S = null; hello = null;
         busy(null); stopAward(); hideIntro(); hideWinner();
         $('#btnResume').style.display = 'none';
         $('#startMsg').textContent = m.msg;

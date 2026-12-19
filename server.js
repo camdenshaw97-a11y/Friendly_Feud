@@ -23,7 +23,7 @@ const PUB_DIR = path.join(__dirname, 'public');
 const FLAT = !fs.existsSync(path.join(PUB_DIR, 'index.html'));
 const PUB = FLAT ? __dirname : PUB_DIR;
 // lobby.mp3 and fanfare.mp3 are optional: add them and the TV plays them in place of the built-in music.
-const PAGE_FILES = new Set(['index.html', 'tv.html', 'common.js', 'editor.js', 'style.css', 'anton.woff2', 'lobby.mp3', 'fanfare.mp3']);
+const PAGE_FILES = new Set(['index.html', 'tv.html', 'common.js', 'phones.js', 'editor.js', 'style.css', 'anton.woff2', 'lobby.mp3', 'fanfare.mp3']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -42,7 +42,7 @@ const PROMOS = {
 // ask for the current one, so a screen left open across an update reloads itself.
 const BUILD = (() => {
   const h = crypto.createHash('sha1');
-  for (const f of ['index.html', 'tv.html', 'common.js', 'editor.js', 'style.css']) {
+  for (const f of ['index.html', 'tv.html', 'common.js', 'phones.js', 'editor.js', 'style.css']) {
     try { h.update(fs.readFileSync(path.join(PUB, f))); } catch (e) { /* missing file: nothing to add */ }
   }
   return h.digest('hex').slice(0, 12);
@@ -297,7 +297,7 @@ function removeFromTeams(room, id) {
 // Everything needed to rebuild a room, squeezed and sealed. `lean` leaves out the Undo history.
 function packRoom(room, lean) {
   const data = {
-    v: BACKUP_V, at: Date.now(), code: room.code, adminToken: room.adminToken,
+    v: BACKUP_V, at: Date.now(), code: room.code, adminToken: room.adminToken, phones: !!room.phones,
     players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, gnp: p.gnp || '' })),
     teams: room.teams, hostId: room.hostId, settings: room.settings, custom: room.custom, used: [...room.used],
     chat: room.chat, chatAll: room.chatAll, chatSeq: room.chatSeq, chatEpoch: room.chatEpoch,
@@ -354,6 +354,7 @@ function restoreRoom(blob, code, token, idle) {
     fx: [], fxSeq: (d.fxSeq || 0) + 50,   // start well past anything a screen has already played
     fmTimer: null
   };
+  room.phones = !!d.phones;
   // Nobody is connected yet: every phone walks back in with the pass it already holds.
   // For a moment each seat is kept for the phone holding its pass, so nobody can take one by typing the name.
   const hold = Date.now() + SEAT_HOLD_MS;
@@ -1033,7 +1034,7 @@ function publicState(room) {
   const g = room.game;
   const pl = id => { const p = room.players.get(id); return p ? { id: p.id, name: p.name, on: p.connected } : null; };
   const s = {
-    code: room.code,
+    code: room.code, phones: !!room.phones,
     phase: g ? g.phase : 'lobby',
     teams: room.teams.map((t, i) => ({ name: teamName(room, i), named: !!t.name, locked: !!t.locked, players: t.order.map(pl).filter(Boolean) })),
     host: room.hostId ? pl(room.hostId) : null,
@@ -1178,6 +1179,7 @@ function onMessage(ws, m) {
 
   if (m.t === 'create') {
     const room = newRoom();
+    room.phones = !!m.phones;                        // started on a phone, with no TV (phones.js)
     if (Array.isArray(m.used)) for (const id of m.used.slice(-3000)) if (typeof id === 'string' && id) room.used.add(id.slice(0, 160));
     room.custom = cleanCustom(m.custom);
     showOn(ws, room, true);

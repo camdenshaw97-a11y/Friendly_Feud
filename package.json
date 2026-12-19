@@ -1,6 +1,6 @@
 {
   "name": "friend-feud",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "A survey-showdown party game: scoreboard on the TV, buzzers and team chat on everyone's phone.",
   "main": "server.js",
   "private": true,
