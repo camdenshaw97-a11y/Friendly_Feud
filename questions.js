@@ -766,6 +766,46 @@ const TRAVEL = [
   ['Name something that\'s different in another country.', ['The language', 31], ['The food', 21], ['The money', 15], ['Which side they drive on', 12], ['The outlets', 8], ['The toilets', 6], ['Tipping', 4], ['The time zone', 3]]
 ];
 
+// Black Pack (new in 1.16): Black culture. Family, food, church, hair, music and the card table.
+const BLACK = [
+  ['Name something you can\'t show up to the cookout without.', ['Something to eat', 25], ['Drinks / Ice', 21], ['A folding chair', 17], ['Your own plate or foil', 12], ['Good manners', 9], ['A speaker', 7], ['Money for the card game', 5], ['Your kids\' other shoes', 4]],
+  ['Name a dish you only eat if you know who made it.', ['Potato salad', 44], ['Mac and cheese', 19], ['Collard greens', 11], ['Chitlins', 9], ['Deviled eggs', 7], ['Banana pudding', 6], ['Dressing', 4]],
+  ['Name something that will start an argument at the spades table.', ['Reneging', 32], ['Underbidding', 18], ['Overbidding', 15], ['Talking across the table', 13], ['A bad partner', 10], ['House rules', 7], ['Who keeps score', 5]],
+  ['Name something Grandma keeps in an old butter tub.', ['Leftovers', 34], ['Greens', 17], ['Bacon grease', 14], ['Buttons / Sewing kit', 12], ['Hair rollers', 8], ['Loose change', 6], ['Actual butter', 5], ['Rubber bands', 4]],
+  ['Name something in Grandma\'s house you\'d better not touch.', ['The good living room', 27], ['Her purse', 20], ['The thermostat', 16], ['The good china', 13], ['The candy dish', 9], ['The TV remote', 7], ['The plastic on the couch', 5], ['The food before grace', 3]],
+  ['Name something Mama says right before you walk into the store.', ['"Don\'t touch anything"', 33], ['"Don\'t ask for anything"', 28], ['"Don\'t embarrass me"', 15], ['"Stay where I can see you"', 11], ['"Fix your face"', 8], ['"We\'re only getting one thing"', 5]],
+  ['Name something that means it\'s Saturday morning and Mama is cleaning.', ['Old-school R&B playing', 36], ['Smell of bleach / Pine-Sol', 27], ['Windows open', 12], ['Getting yelled awake', 11], ['The vacuum', 8], ['Gospel music', 6]],
+  ['Name a singer Mama plays while she cleans the house.', ['Anita Baker', 21], ['Mary J. Blige', 19], ['Luther Vandross', 17], ['Whitney Houston', 13], ['Aretha Franklin', 10], ['Frankie Beverly', 8], ['Al Green', 7], ['Patti LaBelle', 5]],
+  ['Name something people do when church runs long.', ['Check the time', 24], ['Fall asleep', 22], ['Eat candy / Peppermints', 16], ['Fan themselves', 13], ['Think about lunch', 11], ['Slip out the back', 8], ['Pass notes / Text', 6]],
+  ['Name something you\'d find in a church lady\'s purse.', ['Peppermints', 34], ['Tissues', 20], ['A Bible', 15], ['Her offering envelope', 10], ['A fan', 7], ['Hand lotion', 6], ['Gum', 5], ['A spare pair of stockings', 3]],
+  ['Name something the pastor says when he is NOT about to finish.', ['"In closing"', 39], ['"One more thing"', 19], ['"I won\'t be before you long"', 15], ['"Turn to your neighbor"', 10], ['"Finally"', 9], ['"Y\'all don\'t hear me"', 8]],
+  ['Name something people talk about at the barbershop.', ['Sports', 35], ['Relationships / Women', 21], ['Politics', 13], ['Music', 11], ['Neighborhood gossip', 9], ['Money', 6], ['Who the best rapper is', 5]],
+  ['Name something you\'d hate to hear your barber say.', ['"Oops"', 41], ['"Hold still"', 14], ['"I\'m new here"', 13], ['"It\'ll grow back"', 12], ['"I\'m running late"', 9], ['"Do you own a hat?"', 6], ['"Did you want it even?"', 5]],
+  ['Name something that takes all day at the hair salon.', ['Braids', 48], ['Waiting your turn', 18], ['A sew-in / Weave', 12], ['Locs', 8], ['Sitting under the dryer', 7], ['A silk press', 4], ['The gossip', 3]],
+  ['Name something people do to protect a fresh hairstyle.', ['Wear a bonnet', 34], ['Wrap it in a scarf', 23], ['Stay out of the rain', 15], ['Skip the pool', 11], ['Sleep sitting up', 7], ['Wear a durag', 6], ['Skip the gym', 4]],
+  ['Name a song that gets every auntie on the dance floor.', ['Electric Slide', 28], ['Before I Let Go', 21], ['Cupid Shuffle', 17], ['Cha Cha Slide', 13], ['The Wobble', 10], ['Candy', 7], ['September', 4]],
+  ['Name something your uncle does at the cookout.', ['Mans the grill', 31], ['Dances', 18], ['Talks trash over cards', 15], ['Tells old stories', 13], ['Falls asleep in a chair', 9], ['Asks who you\'re dating', 6], ['Drinks something brown', 5], ['Plays oldies', 3]],
+  ['Name something an auntie says when she hasn\'t seen you in a while.', ['"Look how big you got"', 32], ['"Come give me a hug"', 22], ['"Who are you dating?"', 15], ['"You been eating good"', 11], ['"You don\'t call nobody"', 9], ['"You look like your daddy"', 7], ['"I used to change your diaper"', 4]],
+  ['Name something people do when "I\'m on my way" isn\'t true yet.', ['Shower', 31], ['Get dressed', 24], ['Lie in bed', 18], ['Do their hair', 11], ['Look for their keys', 8], ['Watch TV', 5], ['Eat', 3]],
+  ['Name something families print on the reunion T-shirt.', ['The family name', 42], ['The year', 19], ['A family tree', 14], ['The city', 9], ['A photo of Grandma', 7], ['A Bible verse', 5], ['Everybody\'s names', 4]],
+  ['Name a reason the family reunion runs late.', ['Everybody came late', 29], ['The food isn\'t ready', 23], ['Long goodbyes', 15], ['The group photo', 12], ['A card game', 9], ['Somebody got lost', 7], ['Family drama', 5]],
+  ['Name something people do with a plate at the end of the cookout.', ['Wrap it in foil', 38], ['Take it home', 24], ['Make one for a neighbor', 15], ['Go back for seconds', 10], ['Hide it', 7], ['Forget it on the counter', 6]],
+  ['Name something that goes on fried fish.', ['Hot sauce', 45], ['Lemon', 15], ['Tartar sauce', 14], ['Mustard', 11], ['Ketchup', 8], ['Bread', 5], ['Coleslaw', 2]],
+  ['Name something people argue about putting in grits.', ['Sugar', 43], ['Salt', 16], ['Cheese', 15], ['Butter', 11], ['Shrimp / Fish', 8], ['Eggs', 4], ['Hot sauce', 3]],
+  ['Name a Black sitcom you could watch all day.', ['Martin', 27], ['The Fresh Prince of Bel-Air', 25], ['Living Single', 13], ['Family Matters', 10], ['Girlfriends', 8], ['A Different World', 7], ['The Jeffersons', 6], ['black-ish', 4]],
+  ['Name a movie everybody\'s cousin can quote from start to finish.', ['Friday', 41], ['Coming to America', 20], ['The Color Purple', 12], ['House Party', 9], ['Boyz n the Hood', 8], ['Baby Boy', 6], ['A Madea movie', 4]],
+  ['Name something people shout back at the movie screen.', ['"Don\'t go in there!"', 40], ['"Run!"', 21], ['"Behind you!"', 16], ['"I knew it!"', 9], ['"Leave him, girl!"', 8], ['"Oh, no they didn\'t!"', 6]],
+  ['Name something you\'d see at an HBCU homecoming.', ['The marching band', 32], ['A step show', 20], ['Alumni dressed to impress', 14], ['Tailgating', 12], ['A football game', 9], ['A concert', 6], ['Greek jackets', 5], ['Somebody\'s ex', 2]],
+  ['Name something people do between "All right, we\'re leaving" and leaving.', ['Keep talking', 35], ['Hug everybody', 23], ['Pack up a plate', 16], ['Talk more at the car', 12], ['Look for the kids', 7], ['Find their shoes', 4], ['Sit back down', 3]],
+  ['Name something you do before company comes over.', ['Clean the house', 41], ['Cook', 17], ['Light a candle', 12], ['Hide the mess in a closet', 11], ['Put out the good towels', 9], ['Warn the kids', 6], ['Get dressed', 4]],
+  ['Name something you\'d find in the kitchen drawer with the takeout sauces.', ['Hot sauce packets', 26], ['Soy sauce', 20], ['Plastic forks', 18], ['Napkins', 13], ['Menus', 9], ['Batteries', 6], ['Birthday candles', 5], ['Duck sauce', 3]],
+  ['Name a reason someone gets their cookout invite taken away.', ['Bad potato salad', 31], ['Raisins in the food', 20], ['Unseasoned chicken', 18], ['Showing up empty-handed', 13], ['Starting drama', 9], ['Can\'t play spades', 6], ['Can\'t dance', 3]],
+  ['Name a seasoning that never leaves the kitchen counter.', ['Seasoned salt', 27], ['Garlic powder', 22], ['Black pepper', 14], ['Old Bay', 11], ['Paprika', 8], ['Cajun seasoning', 8], ['Onion powder', 6], ['Lemon pepper', 4]],
+  ['Name a famous Black American every kid does a school report on.', ['Martin Luther King Jr.', 37], ['Rosa Parks', 21], ['Harriet Tubman', 15], ['Barack Obama', 9], ['Jackie Robinson', 6], ['Frederick Douglass', 5], ['Malcolm X', 4], ['George Washington Carver', 3]],
+  ['Name something people celebrate Juneteenth with.', ['A cookout', 34], ['Red drinks', 17], ['Music', 14], ['A parade', 12], ['Family time', 10], ['Fireworks', 7], ['A day off work', 6]],
+  ['Name something a little cousin does at the cookout.', ['Runs in and out of the house', 30], ['Asks for a dollar', 17], ['Begs for your phone', 16], ['Spills a drink', 13], ['Eats only dessert', 11], ['Cries', 8], ['Shows off a dance', 5]]
+];
+
 // More Fast Money.
 const FAST2 = [
   ['Name a side dish.', ['Mashed potatoes', 34], ['Fries', 21], ['Salad', 15], ['Mac and cheese', 12], ['Stuffing', 9], ['Coleslaw', 5], ['Rice', 4]],
@@ -826,6 +866,7 @@ const PACKS = [
   { id: 'kids', name: 'Kids', blurb: 'Easy ones written for younger players.', adult: false, questions: build(KIDS.concat(KIDS2, KIDS3), 'j', 'kids') },
   { id: 'work', name: 'Work & School', blurb: 'Bosses, meetings, homework and the cafeteria.', adult: false, questions: build(WORK, 'w', 'work') },
   { id: 'travel', name: 'Travel & Vacation', blurb: 'Airports, hotels, road trips and tourists.', adult: false, questions: build(TRAVEL, 'v', 'travel') },
+  { id: 'black', name: 'Black Pack', blurb: 'Cookouts, church, aunties and spades.', adult: false, questions: build(BLACK, 'u', 'black') },
   { id: 'late', name: 'Late Night', blurb: 'Adults only: dating, drinking, bad decisions.', adult: true, questions: build(LATE.concat(LATE2, LATE3), 'n', 'late') }
 ];
 
