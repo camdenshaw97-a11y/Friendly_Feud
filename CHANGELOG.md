@@ -8,6 +8,11 @@ Times are Pacific. The code in brackets is the GitHub commit for that change: on
 **Commits** and click it to see exactly which lines changed, or to get the game back to how it
 was at that point.
 
+## 1.16 · December 23, 2026
+
+- **Black Pack** (new pack, 36 questions): "Name a dish you only eat if you know who made it." Food, family, church, hair, music, TV and sayings, with just a little history. It is written to be funny and playable for the whole table, whoever is sitting at it.
+- Like every pack except General, it is off until the host switches it on. The bank is now 650 questions.
+
 ## 1.15 · December 19, 2026
 
 - **Phones only.** No TV needed any more. On the join screen, type your name and tap **No TV? Start a phones-only game**: that phone starts the room and joins it, and everyone else joins with its code as usual.
