@@ -519,7 +519,7 @@
     } else if (m.t === 'state') {
       if (!S) busy(null);
       var fresh = freshFx(m.s);
-      S = m.s;
+      S = m.s; window.__S = S;
       if (S.used) F.store.set('feud.used', S.used);
       render(fresh);
     }
@@ -1034,5 +1034,6 @@
   addEventListener('keyup', function (e) { if (!e.target.matches('input, textarea, select')) buzzKey(e); });
 })();
 </script>
+<script src="/guide.js" data-id="feud" data-host="must"></script>
 </body>
 </html>
