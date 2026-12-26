@@ -8,7 +8,7 @@ Times are Pacific. The code in brackets is the GitHub commit for that change: on
 **Commits** and click it to see exactly which lines changed, or to get the game back to how it
 was at that point.
 
-## 1.17 · December 26, 2026
+## 1.18 · December 26, 2026
 
 **A walkthrough for first-time hosts**
 - The TV now walks people through the start, one step at a time: the host scans in first and taps "I’m the host", then everyone else joins a team,
@@ -18,6 +18,17 @@ was at that point.
 - "Skip the walkthrough" (TV) and "Hide" (phone) are remembered. A small button brings it back.
 - Opening the TV page on a phone now offers to set that phone up as the TV, full screen, from Game Night.
 - It is the same file, guide.js, in every game. It only reads the lobby and presses its buttons.
+
+## 1.17 · December 26, 2026
+
+**A new look, admin controls and a recap, to match the newer games**
+- New look on the TV and the phones: a strike-in-lights logo, chunky outlined cards, a colour for each team, and a new text font (Outfit). The scoreboard lobby now shows how a round works and what tonight's game is set to.
+- Every phone has a top bar with the room code, **?** (How to play) and **≡** (the menu). The lobby has side-by-side team boxes, a tile for each setting (the host taps one to change it), and a QR code and link to share.
+- **Admin controls** (≡, then Admin controls) unlock with the same PIN as the newer games. Pause, undo, skip a question, call the game, end it, fix a score, move, rename or kick a player, block a name, or make someone else the host, which gets a game going again if the host's phone dies. The PIN is `ADMIN_PIN` on the server (Render, Environment). Without it the panel stays locked.
+- **Pause**, for the host or an admin. The Fast Money clock stops and picks up where it was.
+- **Round by round** at the end: every question, who took it, how, and for how many points.
+- "Are you sure?" questions are now part of the game instead of the browser's own pop-ups.
+- Shared code: `admin.js` (server) and `party.js` (phones), the same files in each of the earlier games. `npm test` checks them.
 
 ## 1.16 · December 23, 2026
 

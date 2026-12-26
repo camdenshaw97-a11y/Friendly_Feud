@@ -4,16 +4,32 @@
   src: url('/anton.woff2') format('woff2');
   font-display: swap;
 }
+@font-face { font-family: 'Outfit'; src: url('/outfit.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   --navy: #070b24;
   --blue: #1740b8;
   --blue-hi: #3b7bf0;
-  --gold: #f7c948;
-  --gold-deep: #9a6b00;
-  --red: #e5372b;
+  --gold: #ffcb3d;
+  --gold-deep: #04061a;
+  --red: #ff4b3e;
   --display: 'Anton', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
-  --text: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ink: #04061a;
+  --panel: #18226b;
+  --panel2: #2a3a9e;
+  --edge: #4152c4;
+  --cream: #fff6e3;
+  --muted: #b3bbec;
+  --t0: #58a6ff;                 /* the two teams' colours */
+  --t1: #ff7a59;
+  /* a chunky dark outline, a thin light line inside it, and a hard shadow underneath */
+  --frame: inset 0 0 0 2px var(--edge), 0 0 0 3px var(--ink), 0 5px 0 3px #0007;
+  --frame-hi: inset 0 0 0 3px var(--gold), 0 0 0 3px var(--ink), 0 5px 0 3px #0007;
+  --lights: radial-gradient(60% 42% at 6% 0%, #ff4b3e3d 0%, transparent 70%), radial-gradient(60% 45% at 96% 100%, #3bb8ff33 0%, transparent 70%), radial-gradient(95% 70% at 50% 38%, #24349c 0%, transparent 76%), #0a0e33;
+  --bulbs: radial-gradient(circle, var(--gold) 0 3px, #ffcb3d00 3.6px) center / 22px 14px repeat-x;
+  --pt-ink: var(--ink); --pt-bg: #121a55; --pt-panel: #232f8a; --pt-edge: var(--edge); --pt-text: var(--cream); --pt-muted: var(--muted);
+  --pt-hi: var(--gold); --pt-hi-ink: #1f1600; --pt-bad: #e03a2e; --pt-display: var(--display); --pt-font: var(--text); --pt-case: uppercase;
+  --text: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* People who ask their device for less motion get the same game without the movement. */
@@ -48,14 +64,14 @@
   overflow: hidden;
   -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .tile .front { justify-content: center;
-  background: #15228a; box-shadow: inset 0 0 0 var(--bw, 2px) #3350d6; }
+  background: linear-gradient(#2b43d6, #1c2da6); box-shadow: inset 0 0 0 var(--bw, 2px) #5b76ff, inset 0 0 0 calc(var(--bw, 2px) * 2) #0003; }
 .tile .num { display: flex; align-items: center; justify-content: center;
   width: 2.1em; height: 1.4em; border-radius: 50%;
   background: #0b1038;
   box-shadow: 0 0 0 var(--bw, 2px) #7c95ff;
   font-size: 1.05em; line-height: 1; padding-top: .04em; }
 .tile .back { transform: rotateX(180deg);
-  background: #2a4be0; }
+  background: linear-gradient(#4a6bff, #3350e0); }
 .tile .ans {
   flex: 1; min-width: 0;
   padding: 0 .45em; padding-top: .04em;
@@ -66,7 +82,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 2.2em; padding-top: .04em;
   background: var(--gold); color: #1f1600; }
-.tile.blank .front { background: #0b1038; box-shadow: inset 0 0 0 var(--bw, 2px) #232e78; }
+.tile.blank .front { background: #0b1038; box-shadow: inset 0 0 0 var(--bw, 2px) #33429f; }
 .tile.blank .num { display: none; }
 
 /* --------------------------------------------------------------- editor */
@@ -88,33 +104,38 @@
 }
 .ed h2 { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: .04em; margin: 0; color: var(--gold); }
 .ed-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.ed p { color: #c9d0f2; font-size: 14px; line-height: 1.45; margin: 6px 0 14px; }
+.ed p { color: #cdd3f7; font-size: 14px; line-height: 1.45; margin: 6px 0 14px; }
 .ed-btn {
-  font: 700 15px var(--text); color: #fff; background: #1c2a7a; border: 0; border-radius: 12px;
+  font: 700 15px var(--text); color: #fff; background: #2a3a9e; border: 0; border-radius: 12px;
   padding: 11px 14px; cursor: pointer;
   transition: transform .1s ease-out, filter .15s, opacity .2s;
 }
 .ed-btn:active:not(:disabled), .ed-btn[data-fx-press]:not(:disabled) { transform: scale(.94); filter: brightness(1.2); }
 .ed-btn.pri { background: var(--gold); color: #1f1600; }
-.ed-btn.red { background: #2a0503; box-shadow: inset 0 0 0 1.5px #e5372b; color: #ffb4ae; }
-.ed-btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px #3a4aa8; color: #d6dcff; }
+.ed-btn.red { background: #2a0503; box-shadow: inset 0 0 0 1.5px #ff4b3e; color: #ffb4ae; }
+.ed-btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px #5264d6; color: #d6dcff; }
 .ed-btn:disabled { opacity: .45; }
 .ed-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 .ed-q {
-  background: #0e1542; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; box-shadow: inset 0 0 0 1.5px #2b3784;
+  background: #18226b; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--frame);
   display: flex; gap: 10px; align-items: center;
 }
 .ed-q b { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
-.ed-q small { display: block; color: #aeb7e6; font-weight: 400; margin-top: 3px; }
-.ed-empty { text-align: center; color: #aeb7e6; padding: 26px 10px; border: 2px dashed #2b3784; border-radius: 12px; }
+.ed-q small { display: block; color: #b3bbec; font-weight: 400; margin-top: 3px; }
+.ed-empty { text-align: center; color: #b3bbec; padding: 26px 10px; border: 2px dashed #4152c4; border-radius: 12px; }
 .ed label { display: block; font-weight: 800; font-size: 13px; letter-spacing: .1em; color: var(--gold); margin: 14px 0 6px; }
 .ed textarea, .ed input {
   width: 100%; box-sizing: border-box; font: 16px var(--text); color: #fff;
-  background: #0e1542; border: 2px solid #2b3784; border-radius: 10px; padding: 10px 12px;
+  background: #18226b; border: 2px solid #4152c4; border-radius: 10px; padding: 10px 12px;
 }
 .ed textarea { min-height: 70px; resize: vertical; }
 .ed textarea, .ed input { transition: border-color .18s; }
 .ed textarea:focus, .ed input:focus { outline: none; border-color: var(--gold); }
 .ed-ans { display: grid; grid-template-columns: 26px 1fr 76px; gap: 8px; align-items: center; margin-bottom: 6px; }
-.ed-ans span { color: #aeb7e6; font-weight: 700; text-align: center; }
+.ed-ans span { color: #b3bbec; font-weight: 700; text-align: center; }
 .ed-err { color: #ff9d98; font-weight: 700; font-size: 14px; min-height: 20px; margin-top: 8px; }
+
+/* the mark: a strike tile in a ring of marquee bulbs */
+.mark { display: block; flex: none; }
+.bob { animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6%) rotate(4deg); } }
