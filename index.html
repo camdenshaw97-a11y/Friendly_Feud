@@ -91,6 +91,7 @@
   .bar-r { display: flex; align-items: center; gap: 6px; flex: none; }
   .code-tag { font: 400 17px/1 var(--display); letter-spacing: .1em; padding: 8px 8px 6px 10px; border-radius: 11px; color: var(--cream); background: var(--panel); border: 2px solid var(--edge); }
   @media (max-width: 374px) { .bar-l .words { display: none; } }
+  @media (max-width: 420px) { .bar-l:has(#gnp1Btn.docked) .words { display: none; } }      /* phones-only: the Board button needs the room */
   /* settings: a tile for each, tap one to change it */
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .tile-b { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 9px 12px 10px; text-align: left; border-radius: 13px; border: 2px solid var(--edge); background: #232f8a; color: var(--cream); transition: transform .08s; }
