@@ -14,6 +14,7 @@ const { WebSocketServer } = require('ws');
 const QRCode = require('qrcode');
 const BANK = require('./questions');
 const Profiles = require('./profiles');
+const adminControls = require('./admin');
 
 const PORT = process.env.PORT || 3000;
 // The pages normally live in a "public" folder. If they were uploaded loose,
@@ -23,7 +24,7 @@ const PUB_DIR = path.join(__dirname, 'public');
 const FLAT = !fs.existsSync(path.join(PUB_DIR, 'index.html'));
 const PUB = FLAT ? __dirname : PUB_DIR;
 // lobby.mp3 and fanfare.mp3 are optional: add them and the TV plays them in place of the built-in music.
-const PAGE_FILES = new Set(['index.html', 'tv.html', 'common.js', 'phones.js', 'editor.js', 'style.css', 'anton.woff2', 'lobby.mp3', 'fanfare.mp3']);
+const PAGE_FILES = new Set(['index.html', 'tv.html', 'common.js', 'phones.js', 'party.js', 'editor.js', 'style.css', 'anton.woff2', 'outfit.woff2', 'lobby.mp3', 'fanfare.mp3']);
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -42,7 +43,7 @@ const PROMOS = {
 // ask for the current one, so a screen left open across an update reloads itself.
 const BUILD = (() => {
   const h = crypto.createHash('sha1');
-  for (const f of ['index.html', 'tv.html', 'common.js', 'phones.js', 'editor.js', 'style.css']) {
+  for (const f of ['index.html', 'tv.html', 'common.js', 'phones.js', 'party.js', 'editor.js', 'style.css']) {
     try { h.update(fs.readFileSync(path.join(PUB, f))); } catch (e) { /* missing file: nothing to add */ }
   }
   return h.digest('hex').slice(0, 12);
@@ -267,6 +268,8 @@ function newRoom() {
     chatEpoch: 0,         // goes up each time the chats are wiped, so phones clear theirs too
     answerTimer: null,    // optional countdown the host can start
     keyAsk: null,         // set while the host is choosing a team's buzzer key: { team, handle }
+    paused: null,         // { left } while the game is paused; left is what a running Fast Money clock had
+    blocked: [],          // names an admin kicked for good
     game: null,
     history: [],
     fx: [],
@@ -298,8 +301,8 @@ function removeFromTeams(room, id) {
 function packRoom(room, lean) {
   const data = {
     v: BACKUP_V, at: Date.now(), code: room.code, adminToken: room.adminToken, phones: !!room.phones,
-    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, gnp: p.gnp || '' })),
-    teams: room.teams, hostId: room.hostId, settings: room.settings, custom: room.custom, used: [...room.used],
+    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, admin: !!p.admin, gnp: p.gnp || '' })),
+    paused: room.paused, blocked: room.blocked, teams: room.teams, hostId: room.hostId, settings: room.settings, custom: room.custom, used: [...room.used],
     chat: room.chat, chatAll: room.chatAll, chatSeq: room.chatSeq, chatEpoch: room.chatEpoch,
     game: room.game, history: lean ? [] : room.history, fxSeq: room.fxSeq
   };
@@ -350,7 +353,7 @@ function restoreRoom(blob, code, token, idle) {
     code, adminToken: d.adminToken, touched: Date.now(), displays: new Set(), players: new Map(),
     teams: d.teams, hostId: d.hostId, settings: d.settings, custom: d.custom, used: new Set(d.used),
     chat: d.chat, chatAll: d.chatAll, chatSeq: d.chatSeq, chatEpoch: d.chatEpoch,
-    answerTimer: null, keyAsk: null, game: d.game, history: d.history || [],
+    answerTimer: null, keyAsk: null, paused: d.game ? d.paused || null : null, blocked: d.blocked || [], game: d.game, history: d.history || [],
     fx: [], fxSeq: (d.fxSeq || 0) + 50,   // start well past anything a screen has already played
     fmTimer: null
   };
@@ -358,7 +361,7 @@ function restoreRoom(blob, code, token, idle) {
   // Nobody is connected yet: every phone walks back in with the pass it already holds.
   // For a moment each seat is kept for the phone holding its pass, so nobody can take one by typing the name.
   const hold = Date.now() + SEAT_HOLD_MS;
-  for (const p of d.players) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, gnp: p.gnp || '', connected: false, ws: null, hold });
+  for (const p of d.players) room.players.set(p.id, { id: p.id, token: p.token, name: p.name, team: p.team, isHost: p.isHost, admin: !!p.admin, gnp: p.gnp || '', connected: false, ws: null, hold });
   const g = room.game, running = g && g.fm && g.fm.stage === 'run' && g.fm.endsAt;
   if (g && g.fo && g.fo.open) g.fo.openedAt = Date.now();          // buzz times shouldn't include the outage
   if (running) {                                                   // the clock stood still while the server was away
@@ -466,6 +469,7 @@ function snapshot(room) {
 
 function startGame(room) {
   room.history = [];
+  room.paused = null;
   room.chat = [[], []];               // every new game starts with empty chats
   room.chatAll = [];
   room.chatEpoch++;
@@ -473,7 +477,8 @@ function startGame(room) {
     phase: 'question', round: 1, mult: 1, sudden: false,
     rounds: room.settings.rounds,       // fixed for this game once it starts
     scores: [0, 0], deck: [], winner: null, fm: null, gid: rid(),
-    stats: {}                           // per player, for the end-of-game awards
+    stats: {},                          // per player, for the end-of-game awards
+    log: []                             // one line per finished round, for the recap at the end
   };
   room.game.deck = buildDeck(room);
   loadQuestion(room);
@@ -561,6 +566,7 @@ function award(room, team, how) {
   g.roundWinner = team;
   g.bank = 0;
   g.phase = 'roundEnd';
+  (g.log || (g.log = [])).push({ round: g.round, mult: g.mult, sudden: !!g.sudden, question: g.q.text, team, pts: g.awarded, how });
   fx(room, 'award', { team, pts: g.awarded, how });
 }
 
@@ -592,7 +598,7 @@ function faceoffAttempt(room, rank) {   // rank: answer index, or null for a mis
 
 function doBuzz(room, team, timed) {    // timed: a real press on a phone, not the host calling it
   const g = room.game;
-  if (!g || g.phase !== 'faceoff' || !g.fo.open || g.fo.buzzed != null) return false;
+  if (!g || room.paused || g.phase !== 'faceoff' || !g.fo.open || g.fo.buzzed != null) return false;
   snapshot(room);
   g.fo.open = false;
   g.fo.buzzed = team;
@@ -899,13 +905,48 @@ function keyBuzz(room, team) {
   return doBuzz(room, team, true);
 }
 
+/* ------------------------------------------------------------------ pause */
+
+// Stops everything: the Fast Money clock keeps the time it had, and an answer timer is called off.
+function setPaused(room, on) {
+  const g = room.game, fm = g && g.fm;
+  if (!g || !!room.paused === on) return;
+  if (on) {
+    clearAnswerTimer(room);
+    const running = fm && fm.stage === 'run' && fm.endsAt;
+    room.paused = { left: running ? Math.max(0, fm.endsAt - Date.now()) : null };
+    if (running) { fm.endsAt = null; clearFmTimer(room); }
+  } else {
+    if (room.paused.left != null && fm && fm.stage === 'run') { fm.endsAt = Date.now() + room.paused.left; fmArmTimer(room); }
+    if (g.phase === 'faceoff' && g.fo.open) g.fo.openedAt = Date.now();     // the break doesn't count against anyone's buzz time
+    room.paused = null;
+  }
+  fx(room, on ? 'pause' : 'resume');
+}
+
+// Stop here and let the scores decide. Returns why not, if it can't.
+function callGame(room) {
+  const g = room.game;
+  if (!g || g.phase === 'gameOver' || g.phase === 'fm') return;
+  if (g.scores[0] === g.scores[1]) return 'It’s a tie right now. Play on, or fix a score first.';
+  snapshot(room);
+  clearAnswerTimer(room);
+  g.phase = 'gameOver';
+  g.winner = g.scores[0] > g.scores[1] ? 0 : 1;
+  fx(room, 'win', { team: g.winner });
+  reportProfiles(room);
+}
+
 /* ----------------------------------------------------------- host action */
 
+// What still works while the game is paused.
+const WHILE_PAUSED = new Set(['settings', 'kick', 'move', 'teamName', 'keySet', 'keyPick', 'adjust', 'endGame']);
 const KEEPS_TIMER = new Set(['timer', 'adjust', 'move', 'kick', 'settings', 'custom', 'teamName', 'keySet', 'keyPick', 'keyBuzz']);
 
 function hostAction(room, m) {
   const g = room.game;
   const a = m.a;
+  if (room.paused && !WHILE_PAUSED.has(a)) return;
   if (!KEEPS_TIMER.has(a)) clearAnswerTimer(room);   // any game move stops the countdown
   switch (a) {
     case 'timer':
@@ -1021,6 +1062,7 @@ function hostAction(room, m) {
       fmAction(room, a, m); break;
     case 'endGame':                    // back to the lobby, teams stay
       clearFmTimer(room);
+      room.paused = null;
       room.game = null;
       room.history = [];
       fx(room, 'lobby');
@@ -1035,7 +1077,7 @@ function publicState(room) {
   const pl = id => { const p = room.players.get(id); return p ? { id: p.id, name: p.name, on: p.connected } : null; };
   const s = {
     code: room.code, phones: !!room.phones,
-    phase: g ? g.phase : 'lobby',
+    phase: g ? g.phase : 'lobby', paused: !!room.paused,
     teams: room.teams.map((t, i) => ({ name: teamName(room, i), named: !!t.name, locked: !!t.locked, players: t.order.map(pl).filter(Boolean) })),
     host: room.hostId ? pl(room.hostId) : null,
     loose: [...room.players.values()].filter(p => p.team == null && !p.isHost).map(p => pl(p.id)),
@@ -1065,13 +1107,14 @@ function publicState(room) {
       answerer: ans ? pl(ans) : null,
       roundWinner: g.roundWinner, awarded: g.awarded, stolen: g.stolen,
       winner: g.winner, fm: null,
-      awards: gameDone(g) ? awards(room) : null
+      awards: gameDone(g) ? awards(room) : null,
+      log: gameDone(g) || g.phase === 'roundEnd' ? g.log || [] : null
     };
     if (g.fm) {
       const fm = g.fm;
       s.game.fm = {
         team: fm.team, players: fm.pids.map(pl), stage: fm.stage, turn: fm.turn,
-        left: fm.endsAt ? Math.max(0, fm.endsAt - Date.now()) : null,
+        left: fm.endsAt ? Math.max(0, fm.endsAt - Date.now()) : room.paused ? room.paused.left : null,
         seconds: FM_SECONDS, target: FM_TARGET, total: fm.total, won: fm.won,
         cover: fm.turn === 1 && (fm.stage === 'ready' || fm.stage === 'run'),
         question: fm.stage === 'run' ? fm.qs[fm.cur].text : null,
@@ -1112,6 +1155,7 @@ function stateFor(room, pub, p) {
   if (p.team != null) s.chat = room.chat[p.team];
   if (p.team != null || p.isHost) s.chatAll = room.chatAll;
   if (p.isHost) s.hostView = hostExtras(room);
+  s.adm = Admin.view(room, p);
   if (g && pub.game && gameDone(g) && p.team != null) {       // a player's own record, for their own phone
     const st = (g.stats && g.stats[p.id]) || {};
     s.me.stats = { answers: st.answers || 0, points: st.points || 0, tops: st.tops || 0, strikes: st.strikes || 0, buzzes: st.buzzes || 0, fastest: st.fastest == null ? null : st.fastest };
@@ -1207,6 +1251,7 @@ function onMessage(ws, m) {
     if (!room) return send(ws, { t: 'error', code: 'noroom', msg: "Can't find that room. Check the 4-letter code on the TV.", wait: justStarted() });
     const name = clean(m.name, 12).toUpperCase();
     if (!name) return send(ws, { t: 'error', msg: 'Enter your name.' });
+    if (Admin.blocks(room, name)) return send(ws, { t: 'error', msg: 'You can’t join this game.' });
     let p = [...room.players.values()].find(x => x.name === name);
     if (p) {
       if (p.connected) return send(ws, { t: 'error', msg: 'Someone is already playing as ' + name + '. Pick another name.' });
@@ -1250,8 +1295,12 @@ function onMessage(ws, m) {
   const p = room.players.get(ws.pid);
   if (!p) return;
   const g = room.game;
+  if (Admin.handle(ws, room, p, m)) return;
 
   switch (m.t) {
+    case 'pause':
+      if (p.isHost || p.admin) setPaused(room, m.on !== false);
+      break;
     case 'team': {
       if (m.team !== 0 && m.team !== 1) break;
       if (g && p.team != null) break;           // no switching sides mid-game
@@ -1324,6 +1373,49 @@ function onClose(ws) {
     pushAll(room);
   }
 }
+
+/* -------------------------------------------------------- admin controls */
+
+// The panel itself is in admin.js; this is what it can see and do in this game.
+const Admin = adminControls({
+  send, push: pushAll, steps: [-10, -1, 1, 10], maxName: 12, upper: true, hostWord: 'host',
+  find: (room, id) => room.players.get(id),
+  players: room => [...room.players.values()].map(p => ({ id: p.id, name: p.name, on: p.connected, host: p.isHost, team: p.team, tag: p.team == null ? (p.isHost ? '' : 'no team') : teamName(room, p.team) })),
+  remove: (room, p) => dropPlayer(room, p, true),
+  rename: (room, p, name) => { p.name = name; },
+  teams: room => room.teams.map((t, i) => ({ id: i, name: teamName(room, i) })),
+  setTeam(room, p, team) {
+    if (p.isHost) { p.isHost = false; room.hostId = null; }
+    removeFromTeams(room, p.id);
+    p.team = team;
+    room.teams[team].order.push(p.id);
+  },
+  makeHost(room, p) {
+    const old = room.hostId && room.players.get(room.hostId);
+    if (old) old.isHost = false;
+    removeFromTeams(room, p.id);
+    p.team = null; p.isHost = true; room.hostId = p.id;
+  },
+  scores: room => (room.game ? room.game.scores.map((v, i) => ({ id: i, name: teamName(room, i), value: v })) : null),
+  addScore: (room, t, d) => hostAction(room, { a: 'adjust', team: t, delta: d }),
+  controls(room) {
+    const g = room.game;
+    if (!g) return room.teams[0].order.length && room.teams[1].order.length && room.hostId ? [{ a: 'start', label: 'Start the game' }] : [];
+    const out = [], mid = !gameDone(g);
+    if (mid) out.push({ a: 'pause', label: room.paused ? 'Resume' : 'Pause' });
+    if (!room.paused && room.history.length) out.push({ a: 'undo', label: 'Undo the last move' });
+    if (!room.paused && g.phase === 'question') out.push({ a: 'swap', label: 'Skip this question' });
+    if (!room.paused && g.phase === 'roundEnd') out.push({ a: 'next', label: 'Carry on' });
+    if (mid && g.phase !== 'fm') out.push({ a: 'finish', label: 'Call it: show the winner', ask: ['Call the game?', 'It ends here and the higher score wins.', 'Show the winner'] });
+    out.push({ a: 'end', label: 'End the game for everyone', danger: true, ask: ['End this game?', 'Everyone goes back to the lobby. Scores reset, teams stay.', 'End the game'] });
+    return out;
+  },
+  run(room, a) {
+    if (a === 'pause') return void setPaused(room, !room.paused);
+    if (a === 'finish') { setPaused(room, false); return callGame(room); }
+    hostAction(room, { a: a === 'end' ? 'endGame' : a });
+  }
+});
 
 /* ------------------------------------------------------------- websocket */
 
