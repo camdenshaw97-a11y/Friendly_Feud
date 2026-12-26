@@ -8,6 +8,10 @@ Times are Pacific. The code in brackets is the GitHub commit for that change: on
 **Commits** and click it to see exactly which lines changed, or to get the game back to how it
 was at that point.
 
+## 1.19 · December 26, 2026
+
+- Fixed: the walkthrough card no longer covers the bottom of the menu, How to play or the admin panel on the host's phone.
+
 ## 1.18 · December 26, 2026
 
 **A walkthrough for first-time hosts**
