@@ -6,9 +6,18 @@
   // Change this to rename the game everywhere.
   F.TITLE = 'FRIEND FEUD';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.16';
+  F.VERSION = '1.17';
   // Shown in the TV lobby while lobby.mp3 is playing. Change it if you change the recording.
   F.MUSIC_CREDIT = 'Music: “Private Eye” by Kevin MacLeod (incompetech.com) · CC BY 3.0';
+
+  // The logo mark: a big red strike, framed in bulbs. Drawn here so both pages share it.
+  F.mark = function (cls) {
+    var bulbs = '';
+    for (var i = 0; i < 6; i++) { var at = 18 + i * 16.8; bulbs += '<circle cx="' + at + '" cy="10.5" r="3.4"/><circle cx="' + at + '" cy="109.5" r="3.4"/>' + (i && i < 5 ? '<circle cx="10.5" cy="' + at + '" r="3.4"/><circle cx="109.5" cy="' + at + '" r="3.4"/>' : ''); }
+    return '<svg class="mark ' + (cls || '') + '" viewBox="0 0 120 124" aria-hidden="true"><rect x="3" y="7" width="114" height="114" rx="26" fill="#04061a"/><rect x="3" y="3" width="114" height="114" rx="26" fill="#ffcb3d" stroke="#04061a" stroke-width="5"/>' +
+      '<g fill="#fff6e3" stroke="#a86a00" stroke-width="1.4">' + bulbs + '</g><rect x="19" y="19" width="82" height="82" rx="15" fill="#2a0503" stroke="#04061a" stroke-width="5"/>' +
+      '<g stroke-linecap="round"><path d="M40 40l40 40M80 40L40 80" stroke="#04061a" stroke-width="24"/><path d="M40 40l40 40M80 40L40 80" stroke="#ff4b3e" stroke-width="16"/><path d="M39 37l8 8M78 38l-5 5" stroke="#ffb3a6" stroke-width="5"/></g></svg>';
+  };
 
   F.$ = function (sel, root) { return (root || document).querySelector(sel); };
   F.esc = function (s) {
@@ -598,7 +607,7 @@
 (function () {
   'use strict';
   var HUB = 'https://friendgamenight.onrender.com/';
-  var GN = { phone: 'top-left', tv: 'top-center', dock: '.view.on .bar > :first-child', before: '', cls: '' };
+  var GN = { phone: 'top-left', tv: 'top-center', dock: '.view.on .bar-l', before: '', cls: '' };
   // phone/tv: top-left, top-center, top-right, bottom-left… for the loose button.
   // dock: selectors (comma = try in order) for a bar on the phone page to sit in; before: put it
   // in front of this child (else first); cls: the game's own small round button class.
