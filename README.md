@@ -31,6 +31,13 @@ host and runs the board from their phone.
 - Fast Money (optional): two players from the winning team, 5 questions each,
   20 then 25 seconds, 200 points to win. Player two can't repeat an answer.
 
+## Admin controls
+
+Any phone can open **≡**, then **Admin controls**, and unlock them with a PIN: pause, undo, skip,
+fix a score, move, rename or kick a player, hand the hosting to someone else, or end the game. Set
+the PIN as `ADMIN_PIN` on the server (on Render: Environment). It is never in the code, and with
+none set the panel stays locked.
+
 ## Host tools
 
 - **Question packs** (in the lobby): General, Sports, Cars, Thanksgiving &
