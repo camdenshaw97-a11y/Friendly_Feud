@@ -95,12 +95,12 @@
     // (the TV page is laid out wider than a phone, so it steps aside while this shows)
     'html.gng-asking,html.gng-asking body{width:auto!important;height:auto!important;min-width:0!important;transform:none!important;overflow:hidden!important}html.gng-asking body>*:not(#gng){display:none!important}' +
     '#gng.gng-is-ask>div{max-width:440px;width:100%;display:grid;gap:14px}#gng.gng-is-ask h2{font-size:29px}#gng.gng-is-ask .gng-b{display:block;width:100%;padding:15px 16px}' +
-    // phone card
-    '#gng.gng-is-card{position:fixed;z-index:9970;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#171a33;color:#d6d9ee;border-radius:18px;padding:14px 16px 16px;font-size:16px;' +
+    // phone card (under every game's menus, sheets and questions, which start at 40)
+    '#gng.gng-is-card{position:fixed;z-index:39;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:#171a33;color:#d6d9ee;border-radius:18px;padding:14px 16px 16px;font-size:16px;' +
       'box-shadow:0 0 0 1.5px #4a5190,0 14px 40px rgba(0,0,0,.55)}' +
     '#gng.gng-is-card h2{font-size:20px;padding-right:64px}#gng.gng-is-card p{margin-top:5px}#gng.gng-is-card .gng-row{display:grid;gap:9px;margin-top:12px}#gng.gng-is-card .gng-row button{padding:13px 14px;font-size:17px;width:100%}' +
     '#gng.gng-is-card .gng-hide{position:absolute;right:6px;top:6px;padding:10px 12px;font-size:14px}' +
-    '#gng.gng-is-pill{position:fixed;z-index:9970;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));font-size:15px}#gng.gng-is-pill button{padding:11px 18px;background:#171a33;color:#fff;box-shadow:0 0 0 1.5px #4a5190,0 6px 20px rgba(0,0,0,.45);border-radius:999px}' +
+    '#gng.gng-is-pill{position:fixed;z-index:39;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));font-size:15px}#gng.gng-is-pill button{padding:11px 18px;background:#171a33;color:#fff;box-shadow:0 0 0 1.5px #4a5190,0 6px 20px rgba(0,0,0,.45);border-radius:999px}' +
     '#gng.gng-is-pill.gng-is-big{left:16px;transform:none;opacity:.75}#gng.gng-is-pill.gng-is-big:hover,#gng.gng-is-pill.gng-is-big:focus-within{opacity:1}#gng.gng-is-pill.gng-is-big button{padding:8px 14px;font-size:14px}';
   document.head.appendChild(css);
 
