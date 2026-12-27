@@ -41,6 +41,8 @@
     '.pt-acts{display:flex;flex-wrap:wrap;gap:7px}.pt-acts .pt-b{padding:.45em .65em;font-size:13px}.pt-val{min-width:2.2em;text-align:center;font:400 24px/1 var(--pt-display);color:var(--pt-hi)}' +
     '.pt-help h4{margin:1.1em 0 .3em;font:400 19px/1.2 var(--pt-display);letter-spacing:.03em;color:var(--pt-hi);text-transform:var(--pt-case,none)}.pt-help h4:first-child{margin-top:.2em}' +
     '.pt-help ol,.pt-help ul{margin:.3em 0;padding-left:1.3em}.pt-help li{margin:.35em 0;line-height:1.4}' +
+    // The first-time-host card (guide.js) floats above everything, so it steps aside while a sheet or a question is open.
+    'body:has(.pt-wrap) #gng.gng-is-card,body:has(.pt-wrap) #gng.gng-is-pill,body:has(.dlg-back) #gng.gng-is-card,body:has(.dlg-back) #gng.gng-is-pill{visibility:hidden}' +
     '#pt-pause{position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(3,4,14,.86);color:var(--pt-text);font:600 17px/1.4 var(--pt-font);animation:ptFade .2s}' +
     '#pt-pause b{font:400 54px/1 var(--pt-display);letter-spacing:.04em;color:var(--pt-hi);text-shadow:0 4px 0 var(--pt-ink)}#pt-pause .pt-b{max-width:280px}' +
     '#pt-pause .pt-bar{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top))}' +
