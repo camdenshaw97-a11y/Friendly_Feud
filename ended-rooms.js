@@ -84,19 +84,19 @@ function end(rooms, wss, code) {
 }
 
 function describe(code, room) {
-  const names = [];
+  const names = [], who = [];
   let here = 0, bots = 0, screens = 0;
   const players = room.players instanceof Map ? room.players.values() : Array.isArray(room.players) ? room.players : [];
   for (const p of players) {
     if (!p) continue;
     if (p.bot) { bots++; continue; }
     if (p.connected) here++;
-    if (p.name) names.push(String(p.name).slice(0, 24));
+    if (p.name) { names.push(String(p.name).slice(0, 24)); who.push({ n: names[names.length - 1], on: !!p.connected }); }
   }
   const tvs = room.tvs || room.displays;
   if (tvs) for (const ws of tvs) if (ws && ws.readyState === 1) screens++;
   return {
-    code, names: names.slice(0, 12), players: names.length, here, bots, screens,
+    code, names: names.slice(0, 12), who: who.sort((a, b) => b.on - a.on).slice(0, 24), players: names.length, here, bots, screens,
     started: room.game !== undefined ? !!room.game : !!room.phase && room.phase !== 'setup' && room.phase !== 'lobby',
     idle: Math.max(0, Math.round((Date.now() - (room.touched || Date.now())) / 60000))
   };

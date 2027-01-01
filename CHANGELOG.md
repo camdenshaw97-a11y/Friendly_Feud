@@ -13,6 +13,7 @@ was at that point.
 - Game Night's launcher can now end a game that was left running. With the admin PIN, its "Manage running
   games" panel lists the rooms open here and ends any of them. Every TV and phone in an ended room shows
   "This game was ended" and forgets it, so the room can't come back by itself. Saved games are kept.
+- The same panel shows who is connected right now, by name.
 
 ## 1.19 · December 26, 2026
 
