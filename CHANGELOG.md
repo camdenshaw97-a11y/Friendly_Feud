@@ -8,6 +8,11 @@ Times are Pacific. The code in brackets is the GitHub commit for that change: on
 **Commits** and click it to see exactly which lines changed, or to get the game back to how it
 was at that point.
 
+## 1.21 · January 1, 2027
+
+- The launcher's "Manage running games" panel can now watch this game: with the admin PIN it opens the TV's
+  view of a room, without sound and without any controls. A watcher doesn't count as a TV or a player.
+
 ## 1.20 · January 1, 2027
 
 - Game Night's launcher can now end a game that was left running. With the admin PIN, its "Manage running
