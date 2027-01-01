@@ -139,3 +139,11 @@ The file (`lobby.mp3`) is unchanged; the game loops it from where the music star
 
 See [CHANGELOG.md](CHANGELOG.md). The version number on the TV start screen and the phone join
 screen matches the entries there.
+
+## Ending a game from the launcher
+
+The Game Night launcher has a "Manage running games" panel. With the admin PIN (the same `ADMIN_PIN`
+environment variable) it lists the rooms open on this server and can end them. `ended-rooms.js` is the
+server's half (`POST /admin/rooms`, `POST /admin/end`, and the `/ended` page) and `ended.js` is the half
+in the pages. Both files are the same in every game: change them everywhere or nowhere.
+`node test/ended.js` checks it.
