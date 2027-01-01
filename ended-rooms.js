@@ -8,6 +8,10 @@
  *   POST /admin/rooms  {"pin":"..."}                     every room in memory, quiet ones too
  *   POST /admin/end    {"pin":"...","codes":["ABCD"]}    end those rooms, or {"all":true} for every one
  *
+ * The panel can also watch a room: it opens /tv?watch=ABCD in a frame, and ended.js makes that page join
+ * as a watcher ({"gnSpy":true}). A watcher sees what the TV sees. Nothing it sends reaches the game, and
+ * it doesn't count as a TV, so phones don't change what they show and a forgotten room still looks idle.
+ *
  * Answers are {"ok":true, ...} or {"ok":false,"why":"pin" | "wait" | "unset" | "bad"}.
  * The PIN is the same one the game's own admin panel uses: the ADMIN_PIN environment variable, never
  * written into the code. With no ADMIN_PIN set nothing can be listed or ended.
@@ -31,6 +35,9 @@ const Timeout = (() => { const t = setTimeout(() => {}, 0); clearTimeout(t); ret
 const ended = new Map();   // code -> when it was ended
 const wrong = [];          // { at, ip }: recent wrong PINs
 
+const spies = new WeakSet();   // connections that only watch
+let known = null;              // the game's rooms, once anything has been asked over http
+
 const upper = c => (typeof c === 'string' ? c.trim().toUpperCase() : '');
 function has(code) {
   const c = upper(code), at = ended.get(c);
@@ -43,9 +50,24 @@ function has(code) {
 function refuse(ws, m) {
   if (!m || typeof m !== 'object') return false;
   const code = has(m.code) ? upper(m.code) : has(m.watch) ? upper(m.watch) : '';
-  if (!code) return false;
-  tell(ws, code);
-  return true;
+  if (code) { tell(ws, code); return true; }
+  if (m.gnSpy === true && (m.t === 'tv' || m.t === 'watch') && upper(m.watch)) {
+    if (!spies.has(ws)) { spies.add(ws); ws.prependOnceListener('close', () => leaveIdle(upper(m.watch))); }
+    leaveIdle(upper(m.watch));
+    return false;                                  // the game shows it the room, like any second TV
+  }
+  return spies.has(ws) && m.t !== 'ping';          // a watcher can't do anything else
+}
+// A watcher coming or going isn't someone playing: put back when the room was last used.
+function leaveIdle(code) {
+  const room = known && known.get(code), at = room && room.touched;
+  if (at) setImmediate(() => { room.touched = at; });
+}
+// How many real TVs are showing this room.
+function screens(set) {
+  let n = 0;
+  for (const ws of set) if (!spies.has(ws)) n++;
+  return n;
 }
 
 function tell(ws, code) {
@@ -94,7 +116,7 @@ function describe(code, room) {
     if (p.name) { names.push(String(p.name).slice(0, 24)); who.push({ n: names[names.length - 1], on: !!p.connected }); }
   }
   const tvs = room.tvs || room.displays;
-  if (tvs) for (const ws of tvs) if (ws && ws.readyState === 1) screens++;
+  if (tvs) for (const ws of tvs) if (ws && ws.readyState === 1 && !spies.has(ws)) screens++;
   return {
     code, names: names.slice(0, 12), who: who.sort((a, b) => b.on - a.on).slice(0, 24), players: names.length, here, bots, screens,
     started: room.game !== undefined ? !!room.game : !!room.phase && room.phase !== 'setup' && room.phase !== 'lobby',
@@ -116,6 +138,7 @@ function checkPin(req, pin) {
 
 // Answers /admin/rooms, /admin/end and /ended. False means the address is not one of ours.
 function http(req, res, path, rooms, wss) {
+  known = rooms;
   if (path === '/ended') {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
     res.end(PAGE);
@@ -146,7 +169,7 @@ function http(req, res, path, rooms, wss) {
       for (const code of codes) if (end(rooms, wss, code)) gone.push(code);
     }
     const list = [...rooms].map(([code, room]) => describe(code, room)).sort((a, b) => a.idle - b.idle);
-    answer(200, { ok: true, ended: gone, rooms: list });
+    answer(200, { ok: true, watch: true, ended: gone, rooms: list });
   });
   return true;
 }
@@ -186,4 +209,4 @@ const PAGE = `<!doctype html>
 </html>
 `;
 
-module.exports = { http, refuse, has };
+module.exports = { http, refuse, has, screens };

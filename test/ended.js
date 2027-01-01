@@ -68,6 +68,24 @@ function screen(port, first) {
     const who = (await rooms()).find(r => r.code === code).who.map(w => w.n.toLowerCase() + ':' + w.on);
     ok(who[0] === 'test pat:true' && !who.includes('test lee:true'), 'it says who is connected and who has gone: ' + who);
 
+    // Someone watching from the hub: sees the room, changes nothing in it.
+    const states = c => c.msgs.filter(m => m.t === 'state').length, seats0 = (await rooms()).length;
+    const kind = tv.msgs.some(m => m.t === 'hosting') ? 'tv' : 'watch';
+    const spy = screen(port, { t: kind, watch: code, code, gnSpy: true });
+    await until(() => spy.msgs.some(m => m.t === 'watching') && states(spy), 'a watcher is shown the room');
+    const saw = (await rooms()).find(r => r.code === code);
+    ok(saw.screens === mine.screens && saw.names.length === who.length, 'a watcher is not counted as a TV or a player');
+    ok(!spy.msgs.some(m => m.t === 'backup' || m.t === 'hosting' || m.t === 'created' || m.token), 'a watcher is given no keys to the room');
+    const before = states(tv);
+    for (const m of [{ t: 'join', code, name: 'Spy' }, { t: 'tv' }, { t: 'create' }, { t: 'host', name: 'Spy' }, { t: 'start' }, { t: 'end' }, { t: 'play' }]) spy.ws.send(JSON.stringify(m));
+    await sleep(300);
+    const then = await rooms();
+    ok(then.length === seats0 && states(tv) === before && !then.some(r => r.names.some(n => /spy/i.test(n))), 'nothing a watcher sends reaches the game');
+    const lost = screen(port, { t: kind, watch: 'QQQQ', code: 'QQQQ', gnSpy: true });
+    await until(() => lost.msgs.some(m => m.why === 'noroom' || m.code === 'noroom'), 'a watcher is told when there is no such room');
+    ok((await rooms()).length === seats0, 'and no room is made for it');
+    ok((await ask(port, '/admin/rooms', { pin: PIN })).j.watch === true, 'the hub is told this game can be watched');
+
     let r = await ask(port, '/admin/end', { pin: '000000', all: true }, { origin: HUB });
     ok(r.j.ok === false && r.j.why === 'pin' && !r.j.rooms && r.headers['access-control-allow-origin'] === HUB, 'a wrong PIN ends nothing and says so to the hub');
     ok((await rooms()).length === 2, 'both rooms are still there');
@@ -77,7 +95,7 @@ function screen(port, first) {
 
     r = await ask(port, '/admin/end', { pin: PIN, codes: [code] });
     ok(r.j.ok && r.j.ended.join() === code && r.j.rooms.length === 1 && r.j.rooms[0].code === other.code, 'ending one room leaves the other');
-    await until(() => tv.told() && phone.told(), 'the TV and the phone are told');
+    await until(() => tv.told() && phone.told() && spy.told(), 'the TV, the phone and the watcher are told');
     ok(tv.told() && tv.told().code === code, 'told which room');
     await until(() => tv.closed && phone.closed, 'both are let go');
 
