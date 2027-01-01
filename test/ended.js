@@ -63,6 +63,11 @@ function screen(port, first) {
     ok(list.length === 2 && other, 'both rooms are listed');
     ok(mine.names.some(n => /^test pat$/i.test(n)) && mine.here === 1 && mine.screens >= 1 && mine.started === false && mine.idle === 0, 'a room says who is in it: ' + JSON.stringify(mine));
 
+    const gone = screen(port, { t: 'join', code, name: 'Test Lee' });
+    await sleep(300); gone.ws.close(); await sleep(300);
+    const who = (await rooms()).find(r => r.code === code).who.map(w => w.n.toLowerCase() + ':' + w.on);
+    ok(who[0] === 'test pat:true' && !who.includes('test lee:true'), 'it says who is connected and who has gone: ' + who);
+
     let r = await ask(port, '/admin/end', { pin: '000000', all: true }, { origin: HUB });
     ok(r.j.ok === false && r.j.why === 'pin' && !r.j.rooms && r.headers['access-control-allow-origin'] === HUB, 'a wrong PIN ends nothing and says so to the hub');
     ok((await rooms()).length === 2, 'both rooms are still there');
